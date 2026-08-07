@@ -254,34 +254,35 @@ body.darkmode .sidebar {
   letter-spacing: -0.03em;
   line-height: 1.3;
 }
-.article-header .article-meta {
+.article-meta {
   color: var(--text-secondary);
   font-size: 1.15rem;
   margin-top: 0.6rem;
+  padding: 0 2.2rem;
   display: flex;
   align-items: center;
   gap: 1rem;
 }
-.article-header .article-meta .article-date {
+.article-meta .article-date {
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   text-decoration: none;
   background: var(--accent-soft);
-  padding: 0.2rem 0.65rem;
-  border-radius: 16px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
   font-weight: 500;
   letter-spacing: 0.02em;
   transition: all var(--transition-fast);
 }
-.article-header .article-meta .article-date:hover {
+.article-meta .article-date:hover {
   background: var(--accent);
   color: #fff;
   opacity: 1;
 }
-.article-header .article-meta a {
+.article-meta a {
   color: var(--text-secondary);
 }
-.article-header .article-meta a:hover {
+.article-meta a:hover {
   color: var(--accent);
 }
 .article-footer {
@@ -599,7 +600,8 @@ body.darkmode ::-webkit-scrollbar-thumb:hover {
   }
   .archive-article-inner,
   .article-entry,
-  .article-header {
+  .article-header,
+  .article-meta {
     padding: 1.2rem;
   }
   .article-header .article-title {
