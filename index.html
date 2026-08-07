@@ -528,6 +528,57 @@
 
     
     <article
+  id="post-赞助"
+  class="article article-type-post"
+  itemscope
+  itemprop="blogPost"
+  data-scroll-reveal
+>
+  <div class="article-inner">
+    
+    <header class="article-header">
+       
+<h2 itemprop="name">
+  <a class="article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
+    >赞助腐竹</a> 
+</h2>
+ 
+
+      
+    </header>
+     
+    <div class="article-meta">
+      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-date">
+  <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">2026-02-17</time>
+</a>    
+    </div>
+      
+    <div class="article-entry" itemprop="articleBody">
+       
+  <p>腐竹在尽力的保持服务器与机器人稳定运行，可不可以给我一点马内呢？🤤</p>
+<h2 id="微信打款"><a href="#微信打款" class="headerlink" title="微信打款"></a>微信打款</h2><img src="/images/wechat.jpg" alt="微信二维码" title="微信二维码" width="250">
+
+<h2 id="支付宝打款"><a href="#支付宝打款" class="headerlink" title="支付宝打款"></a>支付宝打款</h2><img src="/images/alipay.jpg" alt="支付宝二维码" title="支付宝二维码" width="250">
+ 
+      <!-- reward -->
+      
+    </div>
+    
+
+    <!-- copyright -->
+    
+    <footer class="article-footer">
+       
+    </footer>
+  </div>
+
+   
+   
+  
+</article>
+
+    
+    <article
   id="post-进入服务器教程"
   class="article article-type-post"
   itemscope
@@ -704,57 +755,6 @@
 <li>生成 9 个不同的物品：<code>/getrandomitems</code></li>
 </ul>
 <h2 id="结尾"><a href="#结尾" class="headerlink" title="结尾"></a>结尾</h2><p>祝你玩得开心，中、高考加油！😉</p>
- 
-      <!-- reward -->
-      
-    </div>
-    
-
-    <!-- copyright -->
-    
-    <footer class="article-footer">
-       
-    </footer>
-  </div>
-
-   
-   
-  
-</article>
-
-    
-    <article
-  id="post-赞助"
-  class="article article-type-post"
-  itemscope
-  itemprop="blogPost"
-  data-scroll-reveal
->
-  <div class="article-inner">
-    
-    <header class="article-header">
-       
-<h2 itemprop="name">
-  <a class="article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
-    >赞助腐竹</a> 
-</h2>
- 
-
-      
-    </header>
-     
-    <div class="article-meta">
-      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-date">
-  <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">2026-02-17</time>
-</a>    
-    </div>
-      
-    <div class="article-entry" itemprop="articleBody">
-       
-  <p>腐竹在尽力的保持服务器与机器人稳定运行，可不可以给我一点马内呢？🤤</p>
-<h2 id="微信打款"><a href="#微信打款" class="headerlink" title="微信打款"></a>微信打款</h2><img src="/images/wechat.jpg" alt="微信二维码" title="微信二维码" width="250">
-
-<h2 id="支付宝打款"><a href="#支付宝打款" class="headerlink" title="支付宝打款"></a>支付宝打款</h2><img src="/images/alipay.jpg" alt="支付宝二维码" title="支付宝二维码" width="250">
  
       <!-- reward -->
       
@@ -1406,7 +1406,10 @@ body.darkmode .chat-text{color:#ddd}
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '-') : (c.classList.add('minimized'), min.textContent = '+'); };
   var d = false, sx, sy, sl, st;
-  handle.onmousedown = function(e) { d = true; sx = e.clientX; sy = e.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = 'auto'; c.style.bottom = 'auto'; c.style.left = sl + 'px'; c.style.top = st + 'px'; e.preventDefault(); };
+  handle.onmousedown = function(e) { d = true; sx = e.clientX; sy = e.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = "auto"; c.style.bottom = "auto"; c.style.left = sl + "px"; c.style.top = st + "px"; e.preventDefault(); };
+  handle.ontouchstart = function(e) { var t = e.touches[0]; d = true; sx = t.clientX; sy = t.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = "auto"; c.style.bottom = "auto"; c.style.left = sl + "px"; c.style.top = st + "px"; };
+  document.ontouchmove = function(e) { if (!d) return; var t = e.touches[0]; c.style.left = (sl + t.clientX - sx) + "px"; c.style.top = (st + t.clientY - sy) + "px"; };
+  document.ontouchend = function() { d = false; };
   document.onmousemove = function(e) { if (!d) return; c.style.left = (sl + e.clientX - sx) + 'px'; c.style.top = (st + e.clientY - sy) + 'px'; };
   document.onmouseup = function() { d = false; };
 

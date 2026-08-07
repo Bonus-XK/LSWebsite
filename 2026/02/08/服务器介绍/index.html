@@ -223,11 +223,11 @@
    
   <nav class="article-nav">
     
-      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-nav-link">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
         <strong class="article-nav-caption">上一篇</strong>
         <div class="article-nav-title">
           
-            赞助腐竹
+            进入服务器教程
           
         </div>
       </a>
@@ -754,7 +754,10 @@ body.darkmode .chat-text{color:#ddd}
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '-') : (c.classList.add('minimized'), min.textContent = '+'); };
   var d = false, sx, sy, sl, st;
-  handle.onmousedown = function(e) { d = true; sx = e.clientX; sy = e.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = 'auto'; c.style.bottom = 'auto'; c.style.left = sl + 'px'; c.style.top = st + 'px'; e.preventDefault(); };
+  handle.onmousedown = function(e) { d = true; sx = e.clientX; sy = e.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = "auto"; c.style.bottom = "auto"; c.style.left = sl + "px"; c.style.top = st + "px"; e.preventDefault(); };
+  handle.ontouchstart = function(e) { var t = e.touches[0]; d = true; sx = t.clientX; sy = t.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = "auto"; c.style.bottom = "auto"; c.style.left = sl + "px"; c.style.top = st + "px"; };
+  document.ontouchmove = function(e) { if (!d) return; var t = e.touches[0]; c.style.left = (sl + t.clientX - sx) + "px"; c.style.top = (st + t.clientY - sy) + "px"; };
+  document.ontouchend = function() { d = false; };
   document.onmousemove = function(e) { if (!d) return; c.style.left = (sl + e.clientX - sx) + 'px'; c.style.top = (st + e.clientY - sy) + 'px'; };
   document.onmouseup = function() { d = false; };
 

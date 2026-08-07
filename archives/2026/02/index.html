@@ -111,13 +111,13 @@
       <article class="archive-article archive-type-post">
   <div class="archive-article-inner">
     <header class="archive-article-header">
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="archive-article-date">
+      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="archive-article-date">
   <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">02/17</time>
 </a>
        
 <h2 itemprop="name">
-  <a class="archive-article-title" href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/"
-    >进入服务器教程</a> 
+  <a class="archive-article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
+    >赞助腐竹</a> 
 </h2>
  
 
@@ -132,13 +132,13 @@
       <article class="archive-article archive-type-post">
   <div class="archive-article-inner">
     <header class="archive-article-header">
-      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="archive-article-date">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="archive-article-date">
   <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">02/17</time>
 </a>
        
 <h2 itemprop="name">
-  <a class="archive-article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
-    >赞助腐竹</a> 
+  <a class="archive-article-title" href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/"
+    >进入服务器教程</a> 
 </h2>
  
 
@@ -673,7 +673,10 @@ body.darkmode .chat-text{color:#ddd}
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '-') : (c.classList.add('minimized'), min.textContent = '+'); };
   var d = false, sx, sy, sl, st;
-  handle.onmousedown = function(e) { d = true; sx = e.clientX; sy = e.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = 'auto'; c.style.bottom = 'auto'; c.style.left = sl + 'px'; c.style.top = st + 'px'; e.preventDefault(); };
+  handle.onmousedown = function(e) { d = true; sx = e.clientX; sy = e.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = "auto"; c.style.bottom = "auto"; c.style.left = sl + "px"; c.style.top = st + "px"; e.preventDefault(); };
+  handle.ontouchstart = function(e) { var t = e.touches[0]; d = true; sx = t.clientX; sy = t.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = "auto"; c.style.bottom = "auto"; c.style.left = sl + "px"; c.style.top = st + "px"; };
+  document.ontouchmove = function(e) { if (!d) return; var t = e.touches[0]; c.style.left = (sl + t.clientX - sx) + "px"; c.style.top = (st + t.clientY - sy) + "px"; };
+  document.ontouchend = function() { d = false; };
   document.onmousemove = function(e) { if (!d) return; c.style.left = (sl + e.clientX - sx) + 'px'; c.style.top = (st + e.clientY - sy) + 'px'; };
   document.onmouseup = function() { d = false; };
 
