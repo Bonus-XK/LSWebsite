@@ -46,7 +46,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
+  line-height: 1.65;
+  font-size: 16px;
   transition: background var(--transition-slow), color var(--transition-slow);
 }
 body {
@@ -78,7 +79,7 @@ body.darkmode .sidebar {
 .navbar .nav .nav-item-link {
   padding: 0.7rem 1.2rem;
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 500;
   transition: var(--transition-fast);
   border-radius: 10px;
@@ -181,7 +182,7 @@ body.darkmode .sidebar {
 .article-entry {
   padding: 2.2rem;
   line-height: 1.8;
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   color: var(--text);
 }
 .article-entry h1,
@@ -197,15 +198,15 @@ body.darkmode .sidebar {
   margin-bottom: 1rem;
 }
 .article-entry h1 {
-  font-size: 2rem;
+  font-size: 2.2rem;
 }
 .article-entry h2 {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--glass-border);
 }
 .article-entry h3 {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 .article-entry p {
   margin-bottom: 1.2rem;
@@ -247,7 +248,7 @@ body.darkmode .sidebar {
   padding: 2.2rem 2.2rem 0;
 }
 .article-header .article-title {
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   font-weight: 800;
   color: var(--text);
   letter-spacing: -0.03em;
@@ -255,11 +256,16 @@ body.darkmode .sidebar {
 }
 .article-header .article-meta {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   margin-top: 0.6rem;
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+.article-header .article-meta .article-date {
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  text-decoration: none;
 }
 .article-header .article-meta a {
   color: var(--text-secondary);
@@ -286,7 +292,7 @@ body.darkmode .sidebar {
 .archive-article-header .archive-article-title {
   order: 1;
   flex: 1;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -315,7 +321,7 @@ a:hover {
 .article-entry code {
   border-radius: var(--radius);
   font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 .article-entry pre {
   padding: 1.2rem 1.4rem;
@@ -414,7 +420,7 @@ a:hover {
   background: var(--accent-soft);
   color: var(--accent);
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 500;
   transition: all var(--transition-fast);
 }
