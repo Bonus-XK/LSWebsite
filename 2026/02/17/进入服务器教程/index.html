@@ -386,105 +386,132 @@
     
   </ul>
 </nav>
+<!-- 主服状态 -->
 <div class="server-status-widget">
   <div class="server-status-header">
-    <i class="ri-server-line"></i> 服务器状态
+    <i class="ri-server-line"></i> 主服状态
+  </div>
+  <div class="server-status-content">
+    <div class="server-status-info">
+      <span class="server-address">play.simpfun.cn:32308</span>
+      <div class="server-status-row">
+        <span class="status-indicator" id="status-dot-main"></span>
+        <span id="status-text-main">检测中…</span>
+      </div>
+      <div class="server-players" id="server-players-main">
+        <i class="ri-user-line"></i> <span id="players-online-main">-</span>/<span id="players-max-main">-</span>
+      </div>
+      <div class="server-motd" id="server-motd-main"></div>
+      <div class="server-version" id="server-version-main"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 分服状态 -->
+<div class="server-status-widget">
+  <div class="server-status-header">
+    <i class="ri-server-line"></i> 分服状态
   </div>
   <div class="server-status-content">
     <div class="server-status-info">
       <span class="server-address">2026.LSFun.fun</span>
       <div class="server-status-row">
-        <span class="status-indicator" id="status-dot"></span>
-        <span id="status-text">检测中…</span>
+        <span class="status-indicator" id="status-dot-sub"></span>
+        <span id="status-text-sub">检测中…</span>
       </div>
-      <div class="server-players" id="server-players">
-        <i class="ri-user-line"></i> <span id="players-online">-</span>/<span id="players-max">-</span>
+      <div class="server-players" id="server-players-sub">
+        <i class="ri-user-line"></i> <span id="players-online-sub">-</span>/<span id="players-max-sub">-</span>
       </div>
-      <div class="server-motd" id="server-motd"></div>
-      <div class="server-version" id="server-version"></div>
+      <div class="server-motd" id="server-motd-sub"></div>
+      <div class="server-version" id="server-version-sub"></div>
     </div>
   </div>
 </div>
+
 <script>
 (function() {
-  var host = '2026.LSFun.fun';
-  var dot = document.getElementById('status-dot');
-  var text = document.getElementById('status-text');
-  var playersDiv = document.getElementById('server-players');
-  var playersOn = document.getElementById('players-online');
-  var playersMax = document.getElementById('players-max');
-  var motd = document.getElementById('server-motd');
-  var version = document.getElementById('server-version');
+  function queryServer(host, prefix) {
+    var dot = document.getElementById('status-dot-' + prefix);
+    var text = document.getElementById('status-text-' + prefix);
+    var playersDiv = document.getElementById('server-players-' + prefix);
+    var playersOn = document.getElementById('players-online-' + prefix);
+    var playersMax = document.getElementById('players-max-' + prefix);
+    var motd = document.getElementById('server-motd-' + prefix);
+    var version = document.getElementById('server-version-' + prefix);
 
-  function setOnline(data) {
-    dot.className = 'status-indicator online';
-    text.textContent = '在线运行中';
-    text.style.color = '#4caf50';
-    if (data.players) {
-      playersOn.textContent = data.players.online;
-      playersMax.textContent = data.players.max;
-      playersDiv.style.display = 'block';
-    }
-    if (data.motd) {
-      var m = typeof data.motd === 'string' ? data.motd : (data.motd.clean || data.motd.raw || '').join ? (data.motd.clean || data.motd.raw || []).join(' ') : '';
-      motd.textContent = m;
-      motd.style.display = m ? 'block' : 'none';
-    }
-    if (data.version) {
-      version.textContent = (data.version.name_clean || data.version.name || data.version);
-      version.style.display = 'block';
-    }
-  }
+    if (!dot || !text) return;
 
-  function setOffline(reason) {
-    dot.className = 'status-indicator offline';
-    text.textContent = reason || '服务器离线';
-    text.style.color = '#f44336';
-    playersDiv.style.display = 'none';
-    motd.style.display = 'none';
-    version.style.display = 'none';
-  }
+    function setOnline(data) {
+      dot.className = 'status-indicator online';
+      text.textContent = '在线运行中';
+      text.style.color = '#4caf50';
+      if (data.players) {
+        playersOn.textContent = data.players.online;
+        playersMax.textContent = data.players.max;
+        playersDiv.style.display = 'block';
+      }
+      if (data.motd) {
+        var m = typeof data.motd === 'string' ? data.motd : ((data.motd.clean || data.motd.raw || [])).join ? (data.motd.clean || data.motd.raw || []).join(' ') : '';
+        motd.textContent = m;
+        motd.style.display = m ? 'block' : 'none';
+      }
+      if (data.version) {
+        version.textContent = (data.version.name_clean || data.version.name || data.version);
+        version.style.display = 'block';
+      }
+    }
 
-  function fetchWithTimeout(url, ms) {
-    return new Promise(function(resolve, reject) {
-      var timer = setTimeout(function() { reject(new Error('timeout')); }, ms);
-      fetch(url).then(function(r) {
-        clearTimeout(timer);
-        resolve(r);
-      }).catch(function(e) {
-        clearTimeout(timer);
-        reject(e);
+    function setOffline(reason) {
+      dot.className = 'status-indicator offline';
+      text.textContent = reason || '服务器离线';
+      text.style.color = '#f44336';
+      playersDiv.style.display = 'none';
+      motd.style.display = 'none';
+      version.style.display = 'none';
+    }
+
+    function fetchWithTimeout(url, ms) {
+      return new Promise(function(resolve, reject) {
+        var timer = setTimeout(function() { reject(new Error('timeout')); }, ms);
+        fetch(url).then(function(r) {
+          clearTimeout(timer);
+          resolve(r);
+        }).catch(function(e) {
+          clearTimeout(timer);
+          reject(e);
+        });
       });
-    });
-  }
-
-  // 优先用 mcstatus.io（更稳定），fallback 到 mcsrvstat.us
-  var apis = [
-    'https://api.mcstatus.io/v2/status/java/' + host,
-    'https://api.mcsrvstat.us/2/' + host
-  ];
-
-  function tryApi(index) {
-    if (index >= apis.length) {
-      setOffline('服务器离线');
-      return;
     }
-    fetchWithTimeout(apis[index], 8000)
-      .then(function(r) { return r.json(); })
-      .then(function(data) {
-        if (data.online) {
-          setOnline(data);
-        } else {
-          // 第一个 API 返回离线，尝试第二个
+
+    var apis = [
+      'https://api.mcstatus.io/v2/status/java/' + host,
+      'https://api.mcsrvstat.us/2/' + host
+    ];
+
+    function tryApi(index) {
+      if (index >= apis.length) {
+        setOffline('服务器离线');
+        return;
+      }
+      fetchWithTimeout(apis[index], 8000)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.online) {
+            setOnline(data);
+          } else {
+            tryApi(index + 1);
+          }
+        })
+        .catch(function() {
           tryApi(index + 1);
-        }
-      })
-      .catch(function() {
-        tryApi(index + 1);
-      });
+        });
+    }
+
+    tryApi(0);
   }
 
-  if (dot && text) tryApi(0);
+  queryServer('play.simpfun.cn:32308', 'main');
+  queryServer('2026.LSFun.fun', 'sub');
 })();
 </script>
 
