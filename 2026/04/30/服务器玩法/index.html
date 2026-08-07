@@ -355,18 +355,6 @@
     
   </ul>
 </nav>
-<nav class="navbar navbar-bottom">
-  <ul class="nav">
-    <li class="nav-item">
-      
-      <a class="nav-item-link nav-item-search"  title="搜索">
-        <i class="ri-search-line"></i>
-      </a>
-      
-      
-    </li>
-  </ul>
-</nav>
 <!-- 主服状态 -->
 <div class="server-status-widget">
   <div class="server-status-header">
@@ -494,105 +482,18 @@
 })();
 </script>
 
-<div class="group-chat-widget" id="group-chat">
-  <div class="group-chat-header" id="chat-toggle">
-    <i class="ri-message-3-line"></i> 群聊消息
-    <span class="chat-status" id="chat-status">⚫</span>
-  </div>
-  <div class="group-chat-body" id="chat-body" style="display:none">
-    <div class="chat-messages" id="chat-messages">
-      <div class="chat-placeholder">正在连接群聊…</div>
-    </div>
-  </div>
-</div>
-<script>
-(function() {
-  var WS_URL = 'wss://8.141.111.122:3001';
-  var GROUP_ID = '1061587459';
-  var chatBody = document.getElementById('chat-body');
-  var chatMessages = document.getElementById('chat-messages');
-  var chatStatus = document.getElementById('chat-status');
-  var toggle = document.getElementById('chat-toggle');
-  var isOpen = false;
-  var ws = null;
-
-  toggle.addEventListener('click', function() {
-    isOpen = !isOpen;
-    chatBody.style.display = isOpen ? 'block' : 'none';
-  });
-
-  function fmtTime(ts) {
-    var d = new Date(ts * 1000);
-    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-  }
-
-  function appendMsg(msg) {
-    if (document.getElementById('msg-' + msg.id)) return;
-    var placeholder = chatMessages.querySelector('.chat-placeholder');
-    if (placeholder) placeholder.remove();
-    var div = document.createElement('div');
-    div.className = 'chat-message';
-    div.id = 'msg-' + msg.id;
-    div.innerHTML =
-      '<span class="chat-time">' + fmtTime(msg.time) + '</span> ' +
-      '<span class="chat-sender">' + escapeHtml(msg.sender) + '</span>' +
-      '<span class="chat-text">' + escapeHtml(msg.text) + '</span>';
-    chatMessages.appendChild(div);
-    while (chatMessages.children.length > 50) {
-      chatMessages.removeChild(chatMessages.firstChild);
-    }
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  function escapeHtml(str) {
-    var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
-  function connect() {
-    if (ws) { ws.close(); }
-    ws = new WebSocket(WS_URL);
-
-    ws.onopen = function() {
-      chatStatus.textContent = '\uD83D\uDFE2';
-    };
-
-    ws.onmessage = function(e) {
-      try {
-        var data = JSON.parse(e.data);
-        if (data.post_type === 'message' && data.message_type === 'group') {
-          if (String(data.group_id) === GROUP_ID) {
-            appendMsg({
-              id: data.message_id,
-              time: data.time,
-              sender: data.sender ? (data.sender.card || data.sender.nickname || data.user_id) : data.user_id,
-              text: data.raw_message || data.message,
-              userId: data.user_id
-            });
-            if (!isOpen) {
-              isOpen = true;
-              chatBody.style.display = 'block';
-            }
-          }
-        }
-      } catch (_) {}
-    };
-
-    ws.onclose = function() {
-      chatStatus.textContent = '\uD83D\uDD34';
-      setTimeout(connect, 5000);
-    };
-
-    ws.onerror = function() {
-      ws.close();
-    };
-  }
-
-  connect();
-})();
-</script>
-
+<nav class="navbar navbar-bottom">
+  <ul class="nav">
+    <li class="nav-item">
+      
+      <a class="nav-item-link nav-item-search"  title="搜索">
+        <i class="ri-search-line"></i>
+      </a>
+      
+      
+    </li>
+  </ul>
+</nav>
 <div class="search-form-wrap">
   <div class="local-search local-search-plugin">
   <input type="search" id="local-search-input" class="local-search-input" placeholder="Search...">
@@ -848,6 +749,228 @@
 
     
     
+
+    <div class="float-chat" id="float-chat">
+  <div class="float-chat-header" id="chat-drag-handle">
+    <span><i class="ri-message-3-line"></i> 群聊消息</span>
+    <span class="chat-status" id="chat-status">⚫</span>
+    <span class="float-chat-toggle" id="chat-minimize">−</span>
+  </div>
+  <div class="float-chat-body" id="chat-body">
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-placeholder">正在连接群聊…</div>
+    </div>
+  </div>
+</div>
+<style>
+.float-chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 300px;
+  max-height: 360px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 13px;
+  transition: opacity 0.2s;
+}
+body.darkmode .float-chat {
+  background: #333;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.float-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #0681d0;
+  color: #fff;
+  cursor: move;
+  user-select: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.float-chat-toggle {
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  margin-left: 8px;
+}
+.float-chat-body {
+  display: block;
+  flex: 1;
+  overflow: hidden;
+}
+.float-chat.minimized .float-chat-body {
+  display: none;
+}
+.float-chat.minimized {
+  max-height: none;
+}
+.chat-messages {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chat-placeholder {
+  color: #999;
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 13px;
+}
+.chat-message {
+  line-height: 1.6;
+  word-break: break-all;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 3px 0;
+}
+body.darkmode .chat-message {
+  border-bottom-color: #444;
+}
+.chat-time {
+  color: #aaa;
+  margin-right: 6px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.chat-sender {
+  color: #0681d0;
+  margin-right: 6px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.chat-text {
+  color: #333;
+}
+body.darkmode .chat-text {
+  color: #ddd;
+}
+body.darkmode .chat-placeholder {
+  color: #888;
+}
+</style>
+<script>
+(function() {
+  var WS_URL = 'wss://8.141.111.122:3001';
+  var GROUP_ID = '1061587459';
+
+  var container = document.getElementById('float-chat');
+  var chatBody = document.getElementById('chat-body');
+  var chatMessages = document.getElementById('chat-messages');
+  var chatStatus = document.getElementById('chat-status');
+  var minimizeBtn = document.getElementById('chat-minimize');
+  var dragHandle = document.getElementById('chat-drag-handle');
+  var ws = null;
+  var isMinimized = false;
+
+  // 折叠/展开
+  minimizeBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    isMinimized = !isMinimized;
+    if (isMinimized) {
+      container.classList.add('minimized');
+      minimizeBtn.textContent = '+';
+    } else {
+      container.classList.remove('minimized');
+      minimizeBtn.textContent = '−';
+    }
+  });
+
+  // 拖拽
+  var isDragging = false, startX, startY, startLeft, startTop;
+  dragHandle.addEventListener('mousedown', function(e) {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    var rect = container.getBoundingClientRect();
+    startLeft = rect.left;
+    startTop = rect.top;
+    container.style.right = 'auto';
+    container.style.bottom = 'auto';
+    container.style.left = startLeft + 'px';
+    container.style.top = startTop + 'px';
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', function(e) {
+    if (!isDragging) return;
+    container.style.left = (startLeft + e.clientX - startX) + 'px';
+    container.style.top = (startTop + e.clientY - startY) + 'px';
+  });
+  document.addEventListener('mouseup', function() {
+    isDragging = false;
+  });
+
+  function fmtTime(ts) {
+    var d = new Date(ts * 1000);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  function appendMsg(msg) {
+    if (document.getElementById('msg-' + msg.id)) return;
+    var placeholder = chatMessages.querySelector('.chat-placeholder');
+    if (placeholder) placeholder.remove();
+    var div = document.createElement('div');
+    div.className = 'chat-message';
+    div.id = 'msg-' + msg.id;
+    div.innerHTML =
+      '<span class="chat-time">' + fmtTime(msg.time) + '</span>' +
+      '<span class="chat-sender">' + escapeHtml(msg.sender) + '</span>' +
+      '<span class="chat-text">' + escapeHtml(msg.text) + '</span>';
+    chatMessages.appendChild(div);
+    while (chatMessages.children.length > 50) {
+      chatMessages.removeChild(chatMessages.firstChild);
+    }
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function connect() {
+    if (ws) { ws.close(); }
+    ws = new WebSocket(WS_URL);
+    ws.onopen = function() {
+      chatStatus.textContent = '\uD83D\uDFE2';
+    };
+    ws.onmessage = function(e) {
+      try {
+        var data = JSON.parse(e.data);
+        if (data.post_type === 'message' && data.message_type === 'group') {
+          if (String(data.group_id) === GROUP_ID) {
+            appendMsg({
+              id: data.message_id,
+              time: data.time,
+              sender: data.sender ? (data.sender.card || data.sender.nickname || data.user_id) : data.user_id,
+              text: data.raw_message || data.message,
+              userId: data.user_id
+            });
+          }
+        }
+      } catch (_) {}
+    };
+    ws.onclose = function() {
+      chatStatus.textContent = '\uD83D\uDD34';
+      setTimeout(connect, 5000);
+    };
+    ws.onerror = function() {
+      ws.close();
+    };
+  }
+
+  connect();
+})();
+</script>
 
   </div>
 </body>
