@@ -812,8 +812,7 @@ body.darkmode .chat-message{border-bottom-color:#444}
 .chat-sender{color:#0681d0;margin-right:6px;font-weight:600}
 .chat-text{color:#333}
 body.darkmode .chat-text{color:#ddd}
-.chat-img{max-width:200px;max-height:150px;display:block;margin:4px 0;border-radius:4px;cursor:pointer}
-.chat-img-link{display:inline-block}
+.chat-img-link{color:#0681d0}
 </style>
 <script>
 (function() {
@@ -839,7 +838,6 @@ body.darkmode .chat-text{color:#ddd}
   function htmlDecode(s) { dec.innerHTML = s; return dec.value; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
-  // 返回 HTML 安全字符串
   function renderCQ(text) {
     if (!text) return '';
     var h = '';
@@ -848,8 +846,7 @@ body.darkmode .chat-text{color:#ddd}
     var m;
     while ((m = re.exec(text)) !== null) {
       h += esc(text.slice(last, m.index));
-      var type = m[1];
-      var params = m[2];
+      var type = m[1], params = m[2];
       if (type === 'at') {
         var qq = params.match(/qq=(\d+)/);
         h += qq ? '@' + esc(qq[1]) : '@某人';
@@ -857,12 +854,8 @@ body.darkmode .chat-text{color:#ddd}
         h += '[表情]';
       } else if (type === 'image') {
         var url = params.match(/url=([^,\]]+)/);
-        if (url) {
-          var u = esc(url[1]);
-          h += '<a class="chat-img-link" href="' + u + '" target="_blank"><img class="chat-img" src="' + u + '" loading="lazy"></a>';
-        } else {
-          h += '[图片]';
-        }
+        if (url) h += '<a class="chat-img-link" href="' + esc(url[1]) + '" target="_blank">[查看图片]</a>';
+        else h += '[图片]';
       } else {
         h += '[' + esc(type) + ']';
       }
