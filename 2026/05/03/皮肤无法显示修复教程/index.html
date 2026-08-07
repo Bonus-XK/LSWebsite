@@ -747,140 +747,93 @@ body.darkmode .chat-text{color:#ddd}
   var open = true;
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '\u2212') : (c.classList.add('minimized'), min.textContent = '+'); };
-  var d = false, sx, sy, sl, st;
-  handle.onmousedown = function(e) { d = true; sx = e.clientX; sy = e.clientY; var r = c.getBoundingClientRect(); sl = r.left; st = r.top; c.style.right = 'auto'; c.style.bottom = 'auto'; c.style.left = sl + 'px'; c.style.top = st + 'px'; e.preventDefault(); };
-  document.onmousemove = function(e) { if (!d) return; c.style.left = (sl + e.clientX - sx) + 'px'; c.style.top = (st + e.clientY - sy) + 'px'; };
-  document.onmouseup = function() { d = false; };
+  var d=false,sx,sy,sl,st;
+  handle.onmousedown=function(e){d=true;sx=e.clientX;sy=e.clientY;var r=c.getBoundingClientRect();sl=r.left;st=r.top;c.style.right='auto';c.style.bottom='auto';c.style.left=sl+'px';c.style.top=st+'px';e.preventDefault()};
+  document.onmousemove=function(e){if(!d)return;c.style.left=(sl+e.clientX-sx)+'px';c.style.top=(st+e.clientY-sy)+'px'};
+  document.onmouseup=function(){d=false};
 
-  var dec = document.createElement('textarea');
-  function hd(s) { dec.innerHTML = s; return dec.value; }
-  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-  function cn(s) { return (s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]/g,'').trim(); }
+  var dec=document.createElement('textarea');
+  function hd(s){dec.innerHTML=s;return dec.value}
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function cn(s){return(s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]/g,'').trim()}
 
-  function rCQ(t) {
-    if (!t) return '';
-    var h = '', l = 0, re = /\[CQ:(\w+),([^\]]*)\]/g, m;
-    while ((m = re.exec(t)) !== null) {
-      h += esc(t.slice(l, m.index));
-      if (m[1] === 'at') { var q = m[2].match(/qq=(\d+)/); h += q ? '@' + esc(q[1]) : '@某人'; }
-      else if (m[1] === 'face') h += '[表情]';
-      else if (m[1] === 'image') h += '[图片]';
-      l = m.index + m[0].length;
+  function rCQ(t){
+    if(!t)return'';
+    var h='',l=0,re=/\[CQ:(\w+),([^\]]*)\]/g,m;
+    while((m=re.exec(t))!==null){
+      h+=esc(t.slice(l,m.index));
+      if(m[1]==='at'){var q=m[2].match(/qq=(\d+)/);h+=q?'@'+esc(q[1]):'@某人'}
+      else if(m[1]==='face')h+='[表情]';
+      else if(m[1]==='image')h+='[图片]';
+      l=m.index+m[0].length;
     }
-    return h + esc(t.slice(l));
+    return h+esc(t.slice(l));
   }
 
-  function fmt(ts) { var d = new Date(ts*1000); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function fmt(ts){var d=new Date(ts*1000);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 
-  // ======== 三层防重复 ========
-  var shownMsgIds = {};    // 第1层：messageId 去重
-  var shownContent = {};   // 第2层：标准化内容去重
-  var collectKey = {};     // 第3层：采集阶段去重
+  var shown={};
+  var init=false;
 
-  // 标准化文本用于内容去重
-  function normalize(s) {
-    return (s||'').replace(/\s+/g,' ').replace(/\[CQ:face,[^\]]*\]/g,'').replace(/\[CQ:image,[^\]]*\]/g,'[图]').trim();
+  function removePlaceholder(){
+    var ph=msgs.querySelector('.chat-placeholder');
+    if(ph)ph.remove();
   }
 
-  // 定期清理去重集合（每5分钟，保留最近200条）
-  setInterval(function() {
-    var keys = Object.keys(shownMsgIds);
-    if (keys.length > 200) {
-      var keep = keys.slice(-100);
-      var ns = {};
-      keep.forEach(function(k) { ns[k] = true; });
-      shownMsgIds = ns;
-    }
-    var ck = Object.keys(shownContent);
-    if (ck.length > 200) {
-      var ks = ck.slice(-100);
-      var nc = {};
-      ks.forEach(function(k) { nc[k] = true; });
-      shownContent = nc;
-    }
-  }, 300000);
+  function render(m){
+    if(shown[m.k])return;
+    shown[m.k]=true;
+    removePlaceholder();
 
-  var queue = [];
-  var flushTimer = null;
+    var text=rCQ(hd(m.text));
+    if(!text.trim()||/^\[图片\]$/.test(text.trim()))return;
 
-  function flush() {
-    if (!queue.length) return;
-    // 第3层：采集阶段去重（msgId + 内容双重校验）
-    var dedup = {};
-    var unique = [];
-    queue.forEach(function(m) {
-      if (shownMsgIds[m.msgId]) return;    // 第1层
-      if (dedup[m.msgId]) return;
-      var nk = m.groupId + '|' + normalize(m.text);
-      if (shownContent[nk]) return;         // 第2层
-      if (dedup['c:'+nk]) return;
-      dedup[m.msgId] = true;
-      dedup['c:'+nk] = true;
-      unique.push(m);
-    });
-    queue = [];
-    // 按时间排序
-    unique.sort(function(a,b) { return a.time - b.time; });
-    unique.forEach(render);
-  }
+    var isBot=m.sender==='机Bot';
+    var tagName=isBot?'服务器消息':m.group;
+    var tagCls=isBot?'server':m.cls;
+    var disp=cn(m.sender)||(m.userId?'QQ:'+m.userId:'未知');
 
-  function render(m) {
-    if (shownMsgIds[m.msgId]) return;
-    shownMsgIds[m.msgId] = true;
-    var nk = m.groupId + '|' + normalize(m.text);
-    shownContent[nk] = true;
-
-    var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
-    var text = rCQ(hd(m.text));
-    if (!text.trim() || /^\[图片\]$/.test(text.trim())) return;
-
-    var isBot = m.sender === '\u673aBot';
-    var tagName = isBot ? '\u670d\u52a1\u5668\u6d88\u606f' : m.group;
-    var tagCls = isBot ? 'server' : m.cls;
-    var disp = cn(m.sender) || (m.userId ? 'QQ:'+m.userId : '\u672a\u77e5');
-
-    var div = document.createElement('div'); div.className = 'chat-message';
-    div.innerHTML =
-      '<span class="chat-group-tag '+tagCls+'">'+tagName+'</span>'+
-      '<span class="chat-time">'+fmt(m.time)+'</span>'+
-      '<span class="chat-sender">'+esc(disp)+'</span>'+
-      '<span class="chat-text">'+text+'</span>';
+    var div=document.createElement('div');div.className='chat-message';
+    div.innerHTML='<span class="chat-group-tag '+tagCls+'">'+tagName+'</span><span class="chat-time">'+fmt(m.time)+'</span><span class="chat-sender">'+esc(disp)+'</span><span class="chat-text">'+text+'</span>';
     msgs.appendChild(div);
-    while (msgs.children.length > 50) msgs.removeChild(msgs.firstChild);
-    msgs.scrollTop = msgs.scrollHeight;
+    while(msgs.children.length>50)msgs.removeChild(msgs.firstChild);
+    msgs.scrollTop=msgs.scrollHeight;
   }
 
-  function pollGroup(gi) {
+  function pollGroup(gi){
     fetch('https://8.141.111.122/get_group_msg_history?group_id='+gi.id+'&count=10')
-      .then(function(r) { return r.json(); })
-      .then(function(data) {
-        stat.textContent = '\uD83D\uDFE2';
-        var ph = msgs.querySelector(".chat-placeholder"); if (ph) ph.remove();
-        var ms = (data.data && data.data.messages) ? data.data.messages : [];
-        ms.forEach(function(msg) {
-          var s = msg.sender||{};
-          queue.push({
-            msgId: gi.id+'_'+msg.message_id,
-            groupId: gi.id,
-            time: msg.time,
-            sender: s.card||s.nickname||msg.user_id,
-            userId: msg.user_id,
-            text: msg.raw_message||msg.message||'',
-            group: gi.name,
-            cls: gi.cls
-          });
+      .then(function(r){return r.json()})
+      .then(function(data){
+        stat.textContent='\uD83D\uDFE2';
+        var ms=(data.data&&data.data.messages)?data.data.messages:[];
+        // 去重后渲染
+        var seenInBatch={};
+        ms.forEach(function(msg){
+          var s=msg.sender||{};
+          var k=gi.id+'_'+msg.message_id;
+          if(shown[k]||seenInBatch[k])return;
+          seenInBatch[k]=true;
+          var raw=msg.raw_message||msg.message||'';
+          // 空消息跳过
+          if(!raw.trim())return;
+          render({k:k,time:msg.time,sender:s.card||s.nickname||msg.user_id,userId:msg.user_id,text:raw,group:gi.name,cls:gi.cls});
         });
-        if (flushTimer) clearTimeout(flushTimer);
-        flushTimer = setTimeout(flush, 200);
-      }).catch(function() { stat.textContent = '\uD83D\uDD34'; });
+        // 初始化后如果没有任何消息显示，保留占位符提示
+        if(!init&&msgs.querySelectorAll('.chat-message').length===0){
+          init=true;
+        }
+      })
+      .catch(function(){
+        stat.textContent='\uD83D\uDD34';
+        // 如果一直失败，10秒后显示提示
+        setTimeout(function(){
+          var ph=msgs.querySelector('.chat-placeholder');
+          if(ph)ph.textContent='连接失败，请检查网络';
+        },10000);
+      });
   }
 
-  // 加载时清空并重新初始化
-  shownMsgIds = {};
-  shownContent = {};
-  msgs.innerHTML = '<div class="chat-placeholder">正在连接群聊…</div>';
-
-  setInterval(function() { GROUPS.forEach(pollGroup); }, 4000);
+  setInterval(function(){GROUPS.forEach(pollGroup)},4000);
   GROUPS.forEach(pollGroup);
 })();
 </script>
