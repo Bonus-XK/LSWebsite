@@ -223,11 +223,11 @@
    
   <nav class="article-nav">
     
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
+      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-nav-link">
         <strong class="article-nav-caption">上一篇</strong>
         <div class="article-nav-title">
           
-            进入服务器教程
+            赞助腐竹
           
         </div>
       </a>
@@ -755,6 +755,7 @@ body.darkmode .chat-text{color:#ddd}
   var handle = document.getElementById('chat-drag-handle');
   var open = true;
   var seen = {};
+  var dedupGlobal = {};
   var lastFetch = {};
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '\u2212') : (c.classList.add('minimized'), min.textContent = '+'); };
@@ -820,14 +821,14 @@ body.darkmode .chat-text{color:#ddd}
         var ms = (data.data && data.data.messages) ? data.data.messages : [];
         var now = Date.now();
         // 过滤超重复消息：同一群+同一内容+同一发送者+3分钟内的只保留一条
-        var dedup = {};
+        
         ms.forEach(function(msg) {
           var s = msg.sender||{};
           var raw = msg.raw_message||msg.message||'';
           var rawTrim = raw.replace(/\[CQ:face,[^\]]*\]/g, '').replace(/\[CQ:image,[^\]]*\]/g, '[图片]').trim();
           var dk = gi.id + '|' + rawTrim;
-          if (dedup[dk] && (msg.time - dedup[dk]) < 180) return;
-          dedup[dk] = msg.time;
+          if (dedupGlobal[dk] && (msg.time - dedupGlobal[dk]) < 180) return;
+          dedupGlobal[dk] = msg.time;
           append({
             key: gi.id + '_' + msg.message_id,
             time: msg.time,
