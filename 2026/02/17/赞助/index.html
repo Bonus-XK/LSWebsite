@@ -145,19 +145,19 @@
    
   <nav class="article-nav">
     
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
+      <a href="/2026/02/20/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="article-nav-link">
         <strong class="article-nav-caption">上一篇</strong>
         <div class="article-nav-title">
           
-            进入服务器教程
+            群内机器人使用教程
           
         </div>
       </a>
     
     
-      <a href="/2026/02/08/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D/" class="article-nav-link">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
         <strong class="article-nav-caption">下一篇</strong>
-        <div class="article-nav-title">服务器介绍</div>
+        <div class="article-nav-title">进入服务器教程</div>
       </a>
     
   </nav>
@@ -682,7 +682,7 @@ body.darkmode .chat-text{color:#ddd}
   var handle = document.getElementById('chat-drag-handle');
   var open = true;
   var seen = {};
-  var contentHashes = {};
+  var lastFetch = {};
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '\u2212') : (c.classList.add('minimized'), min.textContent = '+'); };
   var d = false, sx, sy, sl, st;
@@ -693,74 +693,74 @@ body.darkmode .chat-text{color:#ddd}
   var dec = document.createElement('textarea');
   function htmlDecode(s) { dec.innerHTML = s; return dec.value; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-
-  // 清理不可见字符
-  function cleanName(s) {
-    s = (s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]+/g, '').trim();
-    return s;
-  }
+  function cleanName(s) { return (s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]+/g,'').trim(); }
 
   function renderCQ(text) {
     if (!text) return '';
     var h = '', last = 0, re = /\[CQ:(\w+),([^\]]*)\]/g, m;
     while ((m = re.exec(text)) !== null) {
       h += esc(text.slice(last, m.index));
-      var type = m[1], params = m[2];
-      if (type === 'at') { var qq = params.match(/qq=(\d+)/); h += qq ? '@' + esc(qq[1]) : '@某人'; }
-      else if (type === 'face') h += '[表情]';
-      else if (type === 'image') h += '[图片]';
+      if (m[1] === 'at') { var q = m[2].match(/qq=(\d+)/); h += q ? '@' + esc(q[1]) : '@某人'; }
+      else if (m[1] === 'face') h += '[表情]';
+      else if (m[1] === 'image') h += '[图片]';
       last = m.index + m[0].length;
     }
-    h += esc(text.slice(last));
-    return h;
+    return h + esc(text.slice(last));
   }
 
   function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
   function append(msg) {
-    if (seen[msg.id]) return;
-    if (/^\[CQ:image,/.test(msg.text) && msg.text.replace(/\[CQ:image,[^\]]*\]/g,'').trim()==='') return;
-    var hash = msg.group + '|' + msg.text;
-    if (contentHashes[hash]) return;
-    contentHashes[hash] = true;
-    seen[msg.id] = true;
+    if (seen[msg.key]) return;
+    seen[msg.key] = true;
 
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
-    var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
+    var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.key;
+    var text = renderCQ(htmlDecode(msg.text));
+    // 相同内容的空文本跳过
+    if (!text.trim() || /^\[图片\]$/.test(text.trim())) return;
 
     var isBot = msg.sender === '\u673aBot';
     var tagName = isBot ? '\u670d\u52a1\u5668\u6d88\u606f' : msg.group;
     var tagCls = isBot ? 'server' : msg.cls;
-
-    // 清理 sender 名称，空则用 QQ 号
-    var displaySender = cleanName(msg.sender);
-    if (!displaySender && msg.userId) displaySender = 'QQ:' + msg.userId;
-    if (!displaySender) displaySender = '未知';
+    var displaySender = cleanName(msg.sender) || (msg.userId ? 'QQ:' + msg.userId : '\u672a\u77e5');
 
     div.innerHTML =
       '<span class="chat-group-tag ' + tagCls + '">' + tagName + '</span>' +
       '<span class="chat-time">' + t(msg.time) + '</span>' +
       '<span class="chat-sender">' + esc(displaySender) + '</span>' +
-      '<span class="chat-text">' + renderCQ(htmlDecode(msg.text)) + '</span>';
+      '<span class="chat-text">' + text + '</span>';
     msgs.appendChild(div);
-    while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
+    while (msgs.children.length > 50) {
+      var first = msgs.firstChild;
+      if (first.id) delete seen[first.id.replace('msg-', '')];
+      msgs.removeChild(first);
+    }
     msgs.scrollTop = msgs.scrollHeight;
   }
 
   function pollGroup(gi) {
-    fetch('https://8.141.111.122/get_group_msg_history?group_id=' + gi.id + '&count=10')
+    fetch('https://8.141.111.122/get_group_msg_history?group_id=' + gi.id + '&count=15')
       .then(function(r) { return r.json(); })
       .then(function(data) {
         stat.textContent = '\uD83D\uDFE2';
         var ms = (data.data && data.data.messages) ? data.data.messages : [];
+        var now = Date.now();
+        // 过滤超重复消息：同一群+同一内容+同一发送者+3分钟内的只保留一条
+        var dedup = {};
         ms.forEach(function(msg) {
           var s = msg.sender||{};
+          var raw = msg.raw_message||msg.message||'';
+          var rawTrim = raw.replace(/\[CQ:face,[^\]]*\]/g, '').replace(/\[CQ:image,[^\]]*\]/g, '[图片]').trim();
+          var dk = gi.id + '|' + rawTrim;
+          if (dedup[dk] && (msg.time - dedup[dk]) < 180) return;
+          dedup[dk] = msg.time;
           append({
-            id: gi.id + '_' + msg.message_id,
+            key: gi.id + '_' + msg.message_id,
             time: msg.time,
             sender: s.card||s.nickname||msg.user_id,
             userId: msg.user_id,
-            text: msg.raw_message||msg.message,
+            text: raw,
             group: gi.name,
             cls: gi.cls
           });
@@ -768,7 +768,7 @@ body.darkmode .chat-text{color:#ddd}
       }).catch(function() { stat.textContent = '\uD83D\uDD34'; });
   }
 
-  setInterval(function() { GROUPS.forEach(pollGroup); }, 3000);
+  setInterval(function() { GROUPS.forEach(pollGroup); }, 4000);
   GROUPS.forEach(pollGroup);
 })();
 </script>
