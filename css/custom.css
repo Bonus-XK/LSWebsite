@@ -40,3 +40,104 @@ body {
     transform: translateX(0);
   }
 }
+.server-status-widget {
+  margin: 1rem 0.6rem;
+  padding: 0.8rem 0.6rem;
+  background: var(--color-bg-secondary, rgba(128,128,128,0.08));
+  border-radius: 8px;
+  border: 1px solid var(--color-border, rgba(128,128,128,0.15));
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.server-status-header {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-text, #555);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+.server-status-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.server-address {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: var(--color-text-light, #888);
+  word-break: break-all;
+}
+.server-status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-indicator.online {
+  background: #4caf50;
+  box-shadow: 0 0 6px rgba(76,175,80,0.6);
+  animation: status-pulse 2s infinite;
+}
+.status-indicator.offline {
+  background: #f44336;
+  box-shadow: 0 0 6px rgba(244,67,54,0.4);
+}
+.server-players {
+  color: var(--color-text, #555);
+  font-size: 0.7rem;
+}
+.server-motd {
+  color: var(--color-text-light, #999);
+  font-size: 0.65rem;
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.server-version {
+  color: var(--color-text-light, #999);
+  font-size: 0.65rem;
+  margin-top: 0.1rem;
+}
+@-moz-keyframes status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(76,175,80,0.4);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(76,175,80,0.8);
+  }
+}
+@-webkit-keyframes status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(76,175,80,0.4);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(76,175,80,0.8);
+  }
+}
+@-o-keyframes status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(76,175,80,0.4);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(76,175,80,0.8);
+  }
+}
+@keyframes status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(76,175,80,0.4);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(76,175,80,0.8);
+  }
+}

@@ -174,13 +174,13 @@
       <article class="archive-article archive-type-post">
   <div class="archive-article-inner">
     <header class="archive-article-header">
-      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="archive-article-date">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="archive-article-date">
   <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">02/17</time>
 </a>
        
 <h2 itemprop="name">
-  <a class="archive-article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
-    >赞助腐竹</a> 
+  <a class="archive-article-title" href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/"
+    >进入服务器教程</a> 
 </h2>
  
 
@@ -195,13 +195,13 @@
       <article class="archive-article archive-type-post">
   <div class="archive-article-inner">
     <header class="archive-article-header">
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="archive-article-date">
+      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="archive-article-date">
   <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">02/17</time>
 </a>
        
 <h2 itemprop="name">
-  <a class="archive-article-title" href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/"
-    >进入服务器教程</a> 
+  <a class="archive-article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
+    >赞助腐竹</a> 
 </h2>
  
 
@@ -312,6 +312,72 @@
     
   </ul>
 </nav>
+<div class="server-status-widget">
+  <div class="server-status-header">
+    <i class="ri-server-line"></i> 服务器状态
+  </div>
+  <div class="server-status-content">
+    <div class="server-status-info">
+      <span class="server-address">2026.LSFun.fun</span>
+      <div class="server-status-row">
+        <span class="status-indicator" id="status-dot"></span>
+        <span id="status-text">检测中...</span>
+      </div>
+      <div class="server-players" id="server-players" style="display:none">
+        <i class="ri-user-line"></i> <span id="players-online">0</span>/<span id="players-max">0</span>
+      </div>
+      <div class="server-motd" id="server-motd" style="display:none"></div>
+      <div class="server-version" id="server-version" style="display:none"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var host = '2026.LSFun.fun';
+  var api = 'https://api.mcsrvstat.us/2/' + host;
+  fetch(api)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var dot = document.getElementById('status-dot');
+      var text = document.getElementById('status-text');
+      var playersDiv = document.getElementById('server-players');
+      var playersOn = document.getElementById('players-online');
+      var playersMax = document.getElementById('players-max');
+      var motd = document.getElementById('server-motd');
+      var version = document.getElementById('server-version');
+      if (data.online) {
+        dot.className = 'status-indicator online';
+        text.textContent = '在线运行中';
+        text.style.color = '#4caf50';
+        if (data.players) {
+          playersOn.textContent = data.players.online;
+          playersMax.textContent = data.players.max;
+          playersDiv.style.display = 'block';
+        }
+        if (data.motd && data.motd.clean) {
+          motd.textContent = data.motd.clean.join(' | ');
+          motd.style.display = 'block';
+        }
+        if (data.version) {
+          version.textContent = 'Leaves ' + (data.version.name || data.version);
+          version.style.display = 'block';
+        }
+      } else {
+        dot.className = 'status-indicator offline';
+        text.textContent = '服务器离线';
+        text.style.color = '#f44336';
+      }
+    })
+    .catch(function() {
+      var dot = document.getElementById('status-dot');
+      var text = document.getElementById('status-text');
+      dot.className = 'status-indicator offline';
+      text.textContent = '无法连接';
+      text.style.color = '#f44336';
+    });
+})();
+</script>
+
 <nav class="navbar navbar-bottom">
   <ul class="nav">
     <li class="nav-item">
@@ -330,6 +396,7 @@
   <div id="local-search-result" class="local-search-result"></div>
 </div>
 </div>
+
     </aside>
     <div id="mask"></div>
 
