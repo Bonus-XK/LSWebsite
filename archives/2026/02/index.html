@@ -780,6 +780,7 @@ body.darkmode .chat-text{color:#ddd}
       .then(function(r) { return r.json(); })
       .then(function(data) {
         stat.textContent = '\uD83D\uDFE2';
+        var ph = msgs.querySelector(".chat-placeholder"); if (ph) ph.remove();
         var ms = (data.data && data.data.messages) ? data.data.messages : [];
         ms.forEach(function(msg) {
           var s = msg.sender||{};
