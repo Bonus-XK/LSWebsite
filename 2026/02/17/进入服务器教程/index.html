@@ -812,7 +812,6 @@ body.darkmode .chat-message{border-bottom-color:#444}
 .chat-sender{color:#0681d0;margin-right:6px;font-weight:600}
 .chat-text{color:#333}
 body.darkmode .chat-text{color:#ddd}
-.chat-img-link{color:#0681d0}
 </style>
 <script>
 (function() {
@@ -827,6 +826,7 @@ body.darkmode .chat-text{color:#ddd}
   var handle = document.getElementById('chat-drag-handle');
   var open = true;
   var seen = {};
+  var contentHashes = {};
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '\u2212') : (c.classList.add('minimized'), min.textContent = '+'); };
   var d = false, sx, sy, sl, st;
@@ -853,11 +853,7 @@ body.darkmode .chat-text{color:#ddd}
       } else if (type === 'face') {
         h += '[表情]';
       } else if (type === 'image') {
-        var url = params.match(/url=([^,\]]+)/);
-        if (url) h += '<a class="chat-img-link" href="' + esc(url[1]) + '" target="_blank">[查看图片]</a>';
-        else h += '[图片]';
-      } else {
-        h += '[' + esc(type) + ']';
+        h += '[图片]';
       }
       last = m.index + m[0].length;
     }
@@ -868,13 +864,22 @@ body.darkmode .chat-text{color:#ddd}
   function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
   function append(msg) {
-    if (seen[msg.id]) return; seen[msg.id] = true;
+    if (seen[msg.id]) return;
+    // 只显示纯图片消息，图片+文字正常显示
+    if (/^\[CQ:image,/.test(msg.text) && !/[^\]]/.test(msg.text.replace(/\[CQ:image,[^\]]*\]/g,''))) return;
+    // 合并相同内容
+    var hash = msg.group + '|' + msg.sender + '|' + msg.text;
+    if (contentHashes[hash]) return;
+    contentHashes[hash] = true;
+    seen[msg.id] = true;
+
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
+    var sender = msg.sender === '\u673aBot' ? '\u670d\u52a1\u5668\u6d88\u606f' : msg.sender; // 机Bot → 服务器消息
     div.innerHTML =
       '<span class="chat-group-tag ' + msg.cls + '">' + msg.group + '</span>' +
       '<span class="chat-time">' + t(msg.time) + '</span>' +
-      '<span class="chat-sender">' + esc(msg.sender) + '</span>' +
+      '<span class="chat-sender">' + esc(sender) + '</span>' +
       '<span class="chat-text">' + renderCQ(htmlDecode(msg.text)) + '</span>';
     msgs.appendChild(div);
     while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
