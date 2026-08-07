@@ -712,11 +712,11 @@
     <div class="float-chat" id="float-chat">
   <div class="float-chat-header" id="chat-drag-handle">
     <div class="chat-header-left">
-      <span class="chat-dot"></span>
+      <span class="chat-dot" id="chat-dot"></span>
       <span>群聊消息</span>
     </div>
     <span class="float-chat-toggle" id="chat-minimize">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
     </span>
   </div>
   <div class="float-chat-body" id="chat-body">
@@ -730,214 +730,419 @@
 </div>
 <style>
 @keyframes chat-fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes chat-pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: .4; }
+  50% { opacity: .35; }
 }
-.float-chat{
-  position:fixed;right:24px;bottom:24px;width:320px;max-height:400px;
-  background:rgba(255,255,255,.8);backdrop-filter:blur(24px) saturate(1.4);
-  -webkit-backdrop-filter:blur(24px) saturate(1.4);
-  border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.04);
-  z-index:9999;display:flex;flex-direction:column;overflow:hidden;font-size:13px;
-  border:1px solid rgba(0,0,0,.06);
-  transition:box-shadow .3s,transform .3s;
+@keyframes chat-slide-up {
+  from { opacity: 0; transform: translateY(100%) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.float-chat:hover{box-shadow:0 12px 40px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06)}
-body.darkmode .float-chat{
-  background:rgba(28,28,30,.82);backdrop-filter:blur(24px) saturate(1.4);
-  -webkit-backdrop-filter:blur(24px) saturate(1.4);
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:0 8px 32px rgba(0,0,0,.3);
+
+.float-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 340px;
+  max-height: 420px;
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(30px) saturate(1.6);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 12.5px;
+  border: 1px solid rgba(0,0,0,.06);
+  transition: box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+  animation: chat-slide-up .4s cubic-bezier(.4,0,.2,1) both;
 }
-.float-chat-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 16px;
-  background:rgba(6,129,208,.72);backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  color:#fff;cursor:move;user-select:none;font-weight:600;font-size:13px;
-  touch-action:none;letter-spacing:.01em;
+.float-chat:hover {
+  box-shadow: 0 16px 48px rgba(0,0,0,.12), 0 4px 12px rgba(0,0,0,.06);
+  border-color: rgba(0,0,0,.1);
 }
-.chat-header-left{display:flex;align-items:center;gap:8px}
-.chat-dot{
-  width:8px;height:8px;border-radius:50%;background:#4caf50;
-  box-shadow:0 0 6px rgba(76,175,80,.6);
+body.darkmode .float-chat {
+  background: rgba(28,28,30,.85);
+  backdrop-filter: blur(30px) saturate(1.6);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 8px 40px rgba(0,0,0,.3);
 }
-body.darkmode .float-chat-header{background:rgba(6,129,208,.6)}
-.float-chat-toggle{
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  width:28px;height:28px;border-radius:8px;transition:background .2s;
-  color:rgba(255,255,255,.8);
+body.darkmode .float-chat:hover {
+  box-shadow: 0 16px 48px rgba(0,0,0,.4);
+  border-color: rgba(255,255,255,.1);
 }
-.float-chat-toggle:hover{background:rgba(255,255,255,.15);color:#fff}
-.float-chat-body{display:block;flex:1;overflow:hidden}
-.float-chat.minimized .float-chat-body{display:none}
-.float-chat.minimized{max-height:none}
-.chat-messages{
-  max-height:300px;overflow-y:auto;padding:12px 14px;
-  display:flex;flex-direction:column;gap:6px;
-  scroll-behavior:smooth;
+
+.float-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(6,129,208,.75);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  color: #fff;
+  cursor: grab;
+  user-select: none;
+  font-weight: 600;
+  font-size: 13px;
+  touch-action: none;
+  letter-spacing: .01em;
+  flex-shrink: 0;
 }
-.chat-messages::-webkit-scrollbar{width:4px}
-.chat-messages::-webkit-scrollbar-track{background:transparent}
-.chat-messages::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:2px}
-body.darkmode .chat-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15)}
-.chat-placeholder{
-  color:rgba(0,0,0,.35);text-align:center;padding:2.5rem 0;font-size:13px;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
+.float-chat-header:active { cursor: grabbing }
+body.darkmode .float-chat-header { background: rgba(6,129,208,.55) }
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-body.darkmode .chat-placeholder{color:rgba(255,255,255,.3)}
-.chat-placeholder-dot{
-  width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.2);
-  animation:chat-pulse 1.5s infinite;
+
+.chat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+  box-shadow: 0 0 8px rgba(76,175,80,.6);
+  transition: background .3s, box-shadow .3s;
 }
-body.darkmode .chat-placeholder-dot{background:rgba(255,255,255,.25)}
-.chat-message{
-  animation:chat-fade-in .3s ease-out;
-  padding:6px 10px;border-radius:10px;
-  background:rgba(0,0,0,.03);
-  font-size:12px;line-height:1.5;word-break:break-word;
+.chat-dot.disconnected {
+  background: #f44336;
+  box-shadow: 0 0 8px rgba(244,67,54,.5);
 }
-body.darkmode .chat-message{background:rgba(255,255,255,.04)}
-.chat-group-tag{
-  font-size:9px;color:#fff;border-radius:4px;padding:1px 6px;margin-right:5px;
-  font-weight:600;display:inline-block;line-height:1.6;vertical-align:middle;
-  text-transform:uppercase;letter-spacing:.03em;
+
+.float-chat-toggle {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  transition: background .2s;
+  color: rgba(255,255,255,.75);
+  flex-shrink: 0;
 }
-.chat-group-tag.g1{background:#0681d0}
-.chat-group-tag.g2{background:#e67e22}
-.chat-group-tag.server{background:#27ae60}
-.chat-time{
-  color:rgba(0,0,0,.35);margin-right:6px;font-size:10px;
-  vertical-align:middle;font-variant-numeric:tabular-nums;
+.float-chat-toggle:hover {
+  background: rgba(255,255,255,.15);
+  color: #fff;
 }
-body.darkmode .chat-time{color:rgba(255,255,255,.3)}
-.chat-sender{
-  color:#0681d0;margin-right:5px;font-weight:600;font-size:12px;
-  vertical-align:middle;
+
+.float-chat-body {
+  display: block;
+  flex: 1;
+  overflow: hidden;
 }
-.chat-text{color:rgba(0,0,0,.8);vertical-align:middle;font-size:12px}
-body.darkmode .chat-text{color:rgba(255,255,255,.85)}
+
+.float-chat.minimized .float-chat-body { display: none }
+.float-chat.minimized { max-height: none }
+
+.chat-messages {
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar { width: 4px }
+.chat-messages::-webkit-scrollbar-track { background: transparent }
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.1);
+  border-radius: 2px;
+}
+body.darkmode .chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.12);
+}
+
+.chat-placeholder {
+  color: rgba(0,0,0,.3);
+  text-align: center;
+  padding: 2.5rem 0;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+body.darkmode .chat-placeholder { color: rgba(255,255,255,.25) }
+
+.chat-placeholder-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.15);
+  animation: chat-pulse 1.5s infinite;
+}
+body.darkmode .chat-placeholder-dot { background: rgba(255,255,255,.2) }
+
+.chat-message {
+  animation: chat-fade-in .25s ease-out both;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(0,0,0,.025);
+  font-size: 11.5px;
+  line-height: 1.55;
+  word-break: break-word;
+  transition: background .2s;
+}
+.chat-message:hover {
+  background: rgba(0,0,0,.045);
+}
+body.darkmode .chat-message {
+  background: rgba(255,255,255,.03);
+}
+body.darkmode .chat-message:hover {
+  background: rgba(255,255,255,.055);
+}
+
+.chat-group-tag {
+  font-size: 9px;
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 4px;
+  font-weight: 600;
+  display: inline-block;
+  line-height: 1.7;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  flex-shrink: 0;
+}
+.chat-group-tag.g1 { background: #0681d0 }
+.chat-group-tag.g2 { background: #e67e22 }
+.chat-group-tag.server { background: #27ae60 }
+
+.chat-time {
+  color: rgba(0,0,0,.3);
+  margin-right: 4px;
+  font-size: 10px;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+body.darkmode .chat-time { color: rgba(255,255,255,.25) }
+
+.chat-sender {
+  color: #0681d0;
+  margin-right: 4px;
+  font-weight: 600;
+  font-size: 11.5px;
+  vertical-align: middle;
+}
+
+.chat-text {
+  color: rgba(0,0,0,.78);
+  vertical-align: middle;
+  font-size: 11.5px;
+}
+body.darkmode .chat-text { color: rgba(255,255,255,.82) }
+
+@media(max-width: 768px) {
+  .float-chat {
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    max-width: 340px;
+  }
+}
 </style>
 <script>
 (function() {
-  var GROUPS = [{ id:'1061587459', name:'1群', cls:'g1' },{ id:'1083171623', name:'2群', cls:'g2' }];
+  var GROUPS = [
+    { id: '1061587459', name: '1群', cls: 'g1' },
+    { id: '1083171623', name: '2群', cls: 'g2' }
+  ];
+
   var c = document.getElementById('float-chat');
   var msgs = document.getElementById('chat-messages');
-  var chatDot = document.querySelector('.chat-dot');
-  var min = document.getElementById('chat-minimize');
+  var chatDot = document.getElementById('chat-dot');
+  var minBtn = document.getElementById('chat-minimize');
   var handle = document.getElementById('chat-drag-handle');
   var open = true;
 
-  min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>') : (c.classList.add('minimized'), min.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'); };
-  var d=false,sx,sy,sl,st;
-  handle.onmousedown=function(e){d=true;sx=e.clientX;sy=e.clientY;var r=c.getBoundingClientRect();sl=r.left;st=r.top;c.style.right='auto';c.style.bottom='auto';c.style.left=sl+'px';c.style.top=st+'px';e.preventDefault()};
-  handle.addEventListener('touchstart',function(e){e.preventDefault();var t=e.touches[0];d=true;sx=t.clientX;sy=t.clientY;var r=c.getBoundingClientRect();sl=r.left;st=r.top;c.style.right='auto';c.style.bottom='auto';c.style.left=sl+'px';c.style.top=st+'px'},{passive:false});
-  document.addEventListener('touchmove',function(e){if(!d)return;e.preventDefault();var t=e.touches[0];c.style.left=(sl+t.clientX-sx)+'px';c.style.top=(st+t.clientY-sy)+'px'},{passive:false});
-  document.addEventListener('touchend',function(){d=false});
-  document.onmousemove=function(e){if(!d)return;c.style.left=(sl+e.clientX-sx)+'px';c.style.top=(st+e.clientY-sy)+'px'};
-  document.onmouseup=function(){d=false};
-
-  var dec=document.createElement('textarea');
-  function hd(s){dec.innerHTML=s;return dec.value}
-  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
-  function cn(s){return(s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]/g,'').trim()}
-
-  function rCQ(t){
-    if(!t)return'';
-    var h='',l=0,re=/\[CQ:(\w+),([^\]]*)\]/g,m;
-    while((m=re.exec(t))!==null){
-      h+=esc(t.slice(l,m.index));
-      if(m[1]==='at'){var q=m[2].match(/qq=(\d+)/);h+=q?'@'+esc(q[1]):'@某人'}
-      else if(m[1]==='face')h+='[表情]';
-      else if(m[1]==='image')h+='[图片]';
-      l=m.index+m[0].length;
+  minBtn.onclick = function(e) {
+    e.stopPropagation();
+    open = !open;
+    if (open) {
+      c.classList.remove('minimized');
+      minBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+    } else {
+      c.classList.add('minimized');
+      minBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
     }
-    return h+esc(t.slice(l));
+  };
+
+  // Dragging
+  var d = false, sx, sy, sl, st;
+  handle.onmousedown = function(e) {
+    d = true; sx = e.clientX; sy = e.clientY;
+    var r = c.getBoundingClientRect();
+    sl = r.left; st = r.top;
+    c.style.right = 'auto'; c.style.bottom = 'auto';
+    c.style.left = sl + 'px'; c.style.top = st + 'px';
+    e.preventDefault();
+  };
+  handle.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    var t = e.touches[0];
+    d = true; sx = t.clientX; sy = t.clientY;
+    var r = c.getBoundingClientRect();
+    sl = r.left; st = r.top;
+    c.style.right = 'auto'; c.style.bottom = 'auto';
+    c.style.left = sl + 'px'; c.style.top = st + 'px';
+  }, { passive: false });
+  document.addEventListener('touchmove', function(e) {
+    if (!d) return; e.preventDefault();
+    var t = e.touches[0];
+    c.style.left = (sl + t.clientX - sx) + 'px';
+    c.style.top = (st + t.clientY - sy) + 'px';
+  }, { passive: false });
+  document.addEventListener('touchend', function() { d = false });
+  document.onmousemove = function(e) {
+    if (!d) return;
+    c.style.left = (sl + e.clientX - sx) + 'px';
+    c.style.top = (st + e.clientY - sy) + 'px';
+  };
+  document.onmouseup = function() { d = false };
+
+  // HTML decode helper
+  var dec = document.createElement('textarea');
+  function hd(s) { dec.innerHTML = s; return dec.value; }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function cn(s) { return (s || '').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]/g, '').trim(); }
+
+  // CQ code parser
+  function rCQ(t) {
+    if (!t) return '';
+    var h = '', l = 0, re = /\[CQ:(\w+),([^\]]*)\]/g, m;
+    while ((m = re.exec(t)) !== null) {
+      h += esc(t.slice(l, m.index));
+      if (m[1] === 'at') { var q = m[2].match(/qq=(\d+)/); h += q ? '@' + esc(q[1]) : '@某人'; }
+      else if (m[1] === 'face') h += '[表情]';
+      else if (m[1] === 'image') h += '[图片]';
+      l = m.index + m[0].length;
+    }
+    return h + esc(t.slice(l));
   }
 
-  function fmt(ts){var d=new Date(ts*1000);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function fmt(ts) {
+    var d = new Date(ts * 1000);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
 
-  var shownMsgIds={};
-  var shownContent={};
+  var shownMsgIds = {};
+  var shownContent = {};
 
-  function normalize(s){return(s||'').replace(/\s+/g,' ').replace(/\[CQ:face,[^\]]*\]/g,'').replace(/\[CQ:image,[^\]]*\]/g,'[图]').trim()}
+  function normalize(s) {
+    return (s || '')
+      .replace(/\s+/g, ' ')
+      .replace(/\[CQ:face,[^\]]*\]/g, '')
+      .replace(/\[CQ:image,[^\]]*\]/g, '[图]')
+      .trim();
+  }
 
-  setInterval(function(){
-    var keys=Object.keys(shownMsgIds);
-    if(keys.length>200){var ns={};keys.slice(-100).forEach(function(k){ns[k]=true});shownMsgIds=ns}
-    var ck=Object.keys(shownContent);
-    if(ck.length>200){var nc={};ck.slice(-100).forEach(function(k){nc[k]=true});shownContent=nc}
-  },300000);
+  // Clean up old dedup entries
+  setInterval(function() {
+    var keys = Object.keys(shownMsgIds);
+    if (keys.length > 200) { var ns = {}; keys.slice(-100).forEach(function(k) { ns[k] = true; }); shownMsgIds = ns; }
+    var ck = Object.keys(shownContent);
+    if (ck.length > 200) { var nc = {}; ck.slice(-100).forEach(function(k) { nc[k] = true; }); shownContent = nc; }
+  }, 300000);
 
-  var queue=[];
-  var flushTimer=null;
+  var queue = [];
+  var flushTimer = null;
 
-  function flush(){
-    if(!queue.length)return;
-    var dedup={};
-    var unique=[];
-    queue.forEach(function(m){
-      if(shownMsgIds[m.msgId])return;
-      if(dedup[m.msgId])return;
-      var nk=m.groupId+'|'+normalize(m.text);
-      if(shownContent[nk])return;
-      if(dedup['c:'+nk])return;
-      dedup[m.msgId]=true;
-      dedup['c:'+nk]=true;
+  function flush() {
+    if (!queue.length) return;
+    var dedup = {};
+    var unique = [];
+    queue.forEach(function(m) {
+      if (shownMsgIds[m.msgId]) return;
+      if (dedup[m.msgId]) return;
+      var nk = m.groupId + '|' + normalize(m.text);
+      if (shownContent[nk]) return;
+      if (dedup['c:' + nk]) return;
+      dedup[m.msgId] = true;
+      dedup['c:' + nk] = true;
       unique.push(m);
     });
-    queue=[];
-    unique.sort(function(a,b){return a.time-b.time});
+    queue = [];
+    unique.sort(function(a, b) { return a.time - b.time; });
     unique.forEach(render);
   }
 
-  function render(m){
-    if(shownMsgIds[m.msgId])return;
-    shownMsgIds[m.msgId]=true;
-    var nk=m.groupId+'|'+normalize(m.text);
-    shownContent[nk]=true;
+  function render(m) {
+    if (shownMsgIds[m.msgId]) return;
+    shownMsgIds[m.msgId] = true;
+    var nk = m.groupId + '|' + normalize(m.text);
+    shownContent[nk] = true;
 
-    var ph=msgs.querySelector('.chat-placeholder');if(ph)ph.remove();
-    var text=rCQ(hd(m.text));
-    if(!text.trim()||/^\[图片\]$/.test(text.trim()))return;
+    var ph = msgs.querySelector('.chat-placeholder');
+    if (ph) ph.remove();
 
-    var isBot=m.sender==='机Bot';
-    var tagName=isBot?'服务器消息':m.group;
-    var tagCls=isBot?'server':m.cls;
-    var disp=cn(m.sender)||(m.userId?'QQ:'+m.userId:'未知');
+    var text = rCQ(hd(m.text));
+    if (!text.trim() || /^\[图片\]$/.test(text.trim())) return;
 
-    var div=document.createElement('div');div.className='chat-message';
-    div.innerHTML='<span class="chat-group-tag '+tagCls+'">'+tagName+'</span><span class="chat-time">'+fmt(m.time)+'</span><span class="chat-sender">'+esc(disp)+'</span><span class="chat-text">'+text+'</span>';
+    var isBot = m.sender === '机Bot';
+    var tagName = isBot ? '服务器消息' : m.group;
+    var tagCls = isBot ? 'server' : m.cls;
+    var disp = cn(m.sender) || (m.userId ? 'QQ:' + m.userId : '未知');
+
+    var div = document.createElement('div');
+    div.className = 'chat-message';
+    div.innerHTML =
+      '<span class="chat-group-tag ' + tagCls + '">' + tagName + '</span>' +
+      '<span class="chat-time">' + fmt(m.time) + '</span>' +
+      '<span class="chat-sender">' + esc(disp) + '</span>' +
+      '<span class="chat-text">' + text + '</span>';
     msgs.appendChild(div);
-    while(msgs.children.length>50)msgs.removeChild(msgs.firstChild);
-    msgs.scrollTop=msgs.scrollHeight;
+
+    while (msgs.children.length > 50) msgs.removeChild(msgs.firstChild);
+    msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function pollGroup(gi){
-    fetch('https://8.141.111.122/get_group_msg_history?group_id='+gi.id+'&count=10')
-      .then(function(r){return r.json()})
-      .then(function(data){
-        if(chatDot){chatDot.style.background='#4caf50';chatDot.style.boxShadow='0 0 6px rgba(76,175,80,.6)'}
-        var ms=(data.data&&data.data.messages)?data.data.messages:[];
-        ms.forEach(function(msg){
-          var s=msg.sender||{};
-          queue.push({msgId:gi.id+'_'+msg.message_id,groupId:gi.id,time:msg.time,sender:s.card||s.nickname||msg.user_id,userId:msg.user_id,text:msg.raw_message||msg.message||'',group:gi.name,cls:gi.cls});
+  function pollGroup(gi) {
+    fetch('https://8.141.111.122/get_group_msg_history?group_id=' + gi.id + '&count=10')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (chatDot) { chatDot.classList.remove('disconnected'); }
+        var ms = (data.data && data.data.messages) ? data.data.messages : [];
+        ms.forEach(function(msg) {
+          var s = msg.sender || {};
+          queue.push({
+            msgId: gi.id + '_' + msg.message_id,
+            groupId: gi.id,
+            time: msg.time,
+            sender: s.card || s.nickname || msg.user_id,
+            userId: msg.user_id,
+            text: msg.raw_message || msg.message || '',
+            group: gi.name,
+            cls: gi.cls
+          });
         });
-        if(flushTimer)clearTimeout(flushTimer);
-        flushTimer=setTimeout(flush,200);
-      }).catch(function(){
-        if(chatDot){chatDot.style.background='#f44336';chatDot.style.boxShadow='0 0 6px rgba(244,67,54,.4)'}
+        if (flushTimer) clearTimeout(flushTimer);
+        flushTimer = setTimeout(flush, 200);
+      })
+      .catch(function() {
+        if (chatDot) { chatDot.classList.add('disconnected'); }
       });
   }
 
-  shownMsgIds={};shownContent={};
-  msgs.innerHTML='<div class="chat-placeholder"><div class="chat-placeholder-dot"></div>正在连接群聊…</div>';
+  // On page load: poll immediately then every 4s
+  shownMsgIds = {};
+  shownContent = {};
+  msgs.innerHTML = '<div class="chat-placeholder"><div class="chat-placeholder-dot"></div>正在连接群聊…</div>';
 
-  setInterval(function(){GROUPS.forEach(pollGroup)},4000);
+  setInterval(function() { GROUPS.forEach(pollGroup); }, 4000);
   GROUPS.forEach(pollGroup);
 })();
 </script>
