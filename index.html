@@ -991,60 +991,96 @@
       <span class="server-address">2026.LSFun.fun</span>
       <div class="server-status-row">
         <span class="status-indicator" id="status-dot"></span>
-        <span id="status-text">检测中...</span>
+        <span id="status-text">检测中…</span>
       </div>
-      <div class="server-players" id="server-players" style="display:none">
-        <i class="ri-user-line"></i> <span id="players-online">0</span>/<span id="players-max">0</span>
+      <div class="server-players" id="server-players">
+        <i class="ri-user-line"></i> <span id="players-online">-</span>/<span id="players-max">-</span>
       </div>
-      <div class="server-motd" id="server-motd" style="display:none"></div>
-      <div class="server-version" id="server-version" style="display:none"></div>
+      <div class="server-motd" id="server-motd"></div>
+      <div class="server-version" id="server-version"></div>
     </div>
   </div>
 </div>
 <script>
 (function() {
   var host = '2026.LSFun.fun';
-  var api = 'https://api.mcsrvstat.us/2/' + host;
-  fetch(api)
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      var dot = document.getElementById('status-dot');
-      var text = document.getElementById('status-text');
-      var playersDiv = document.getElementById('server-players');
-      var playersOn = document.getElementById('players-online');
-      var playersMax = document.getElementById('players-max');
-      var motd = document.getElementById('server-motd');
-      var version = document.getElementById('server-version');
-      if (data.online) {
-        dot.className = 'status-indicator online';
-        text.textContent = '在线运行中';
-        text.style.color = '#4caf50';
-        if (data.players) {
-          playersOn.textContent = data.players.online;
-          playersMax.textContent = data.players.max;
-          playersDiv.style.display = 'block';
-        }
-        if (data.motd && data.motd.clean) {
-          motd.textContent = data.motd.clean.join(' | ');
-          motd.style.display = 'block';
-        }
-        if (data.version) {
-          version.textContent = 'Leaves ' + (data.version.name || data.version);
-          version.style.display = 'block';
-        }
-      } else {
-        dot.className = 'status-indicator offline';
-        text.textContent = '服务器离线';
-        text.style.color = '#f44336';
-      }
-    })
-    .catch(function() {
-      var dot = document.getElementById('status-dot');
-      var text = document.getElementById('status-text');
-      dot.className = 'status-indicator offline';
-      text.textContent = '无法连接';
-      text.style.color = '#f44336';
+  var dot = document.getElementById('status-dot');
+  var text = document.getElementById('status-text');
+  var playersDiv = document.getElementById('server-players');
+  var playersOn = document.getElementById('players-online');
+  var playersMax = document.getElementById('players-max');
+  var motd = document.getElementById('server-motd');
+  var version = document.getElementById('server-version');
+
+  function setOnline(data) {
+    dot.className = 'status-indicator online';
+    text.textContent = '在线运行中';
+    text.style.color = '#4caf50';
+    if (data.players) {
+      playersOn.textContent = data.players.online;
+      playersMax.textContent = data.players.max;
+      playersDiv.style.display = 'block';
+    }
+    if (data.motd) {
+      var m = typeof data.motd === 'string' ? data.motd : (data.motd.clean || data.motd.raw || '').join ? (data.motd.clean || data.motd.raw || []).join(' ') : '';
+      motd.textContent = m;
+      motd.style.display = m ? 'block' : 'none';
+    }
+    if (data.version) {
+      version.textContent = (data.version.name_clean || data.version.name || data.version);
+      version.style.display = 'block';
+    }
+  }
+
+  function setOffline(reason) {
+    dot.className = 'status-indicator offline';
+    text.textContent = reason || '服务器离线';
+    text.style.color = '#f44336';
+    playersDiv.style.display = 'none';
+    motd.style.display = 'none';
+    version.style.display = 'none';
+  }
+
+  function fetchWithTimeout(url, ms) {
+    return new Promise(function(resolve, reject) {
+      var timer = setTimeout(function() { reject(new Error('timeout')); }, ms);
+      fetch(url).then(function(r) {
+        clearTimeout(timer);
+        resolve(r);
+      }).catch(function(e) {
+        clearTimeout(timer);
+        reject(e);
+      });
     });
+  }
+
+  // 优先用 mcstatus.io（更稳定），fallback 到 mcsrvstat.us
+  var apis = [
+    'https://api.mcstatus.io/v2/status/java/' + host,
+    'https://api.mcsrvstat.us/2/' + host
+  ];
+
+  function tryApi(index) {
+    if (index >= apis.length) {
+      setOffline('服务器离线');
+      return;
+    }
+    fetchWithTimeout(apis[index], 8000)
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.online) {
+          setOnline(data);
+        } else {
+          // 第一个 API 返回离线，尝试第二个
+          tryApi(index + 1);
+        }
+      })
+      .catch(function() {
+        tryApi(index + 1);
+      });
+  }
+
+  if (dot && text) tryApi(0);
 })();
 </script>
 
