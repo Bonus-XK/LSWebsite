@@ -951,8 +951,7 @@ body.darkmode .chat-text { color: rgba(255,255,255,.82) }
   var handle = document.getElementById('chat-drag-handle');
   var open = true;
 
-  minBtn.onclick = function(e) {
-    e.stopPropagation();
+  function toggleChat() {
     open = !open;
     if (open) {
       c.classList.remove('minimized');
@@ -961,7 +960,9 @@ body.darkmode .chat-text { color: rgba(255,255,255,.82) }
       c.classList.add('minimized');
       minBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
     }
-  };
+  }
+  minBtn.onclick = function(e) { e.stopPropagation(); toggleChat(); };
+  minBtn.addEventListener('touchstart', function(e) { e.stopPropagation(); e.preventDefault(); toggleChat(); }, { passive: false });
 
   // Dragging
   var d = false, sx, sy, sl, st;
@@ -974,6 +975,7 @@ body.darkmode .chat-text { color: rgba(255,255,255,.82) }
     e.preventDefault();
   };
   handle.addEventListener('touchstart', function(e) {
+    if (e.target === minBtn || minBtn.contains(e.target)) return;
     e.preventDefault();
     var t = e.touches[0];
     d = true; sx = t.clientX; sy = t.clientY;
