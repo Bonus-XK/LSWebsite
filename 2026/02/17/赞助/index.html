@@ -145,19 +145,19 @@
    
   <nav class="article-nav">
     
-      <a href="/2026/02/20/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="article-nav-link">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
         <strong class="article-nav-caption">上一篇</strong>
         <div class="article-nav-title">
           
-            群内机器人使用教程
+            进入服务器教程
           
         </div>
       </a>
     
     
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
+      <a href="/2026/02/08/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D/" class="article-nav-link">
         <strong class="article-nav-caption">下一篇</strong>
-        <div class="article-nav-title">进入服务器教程</div>
+        <div class="article-nav-title">服务器介绍</div>
       </a>
     
   </nav>
@@ -694,6 +694,12 @@ body.darkmode .chat-text{color:#ddd}
   function htmlDecode(s) { dec.innerHTML = s; return dec.value; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
+  // 清理不可见字符
+  function cleanName(s) {
+    s = (s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]+/g, '').trim();
+    return s;
+  }
+
   function renderCQ(text) {
     if (!text) return '';
     var h = '', last = 0, re = /\[CQ:(\w+),([^\]]*)\]/g, m;
@@ -713,9 +719,7 @@ body.darkmode .chat-text{color:#ddd}
 
   function append(msg) {
     if (seen[msg.id]) return;
-    // 纯图片跳过
     if (/^\[CQ:image,/.test(msg.text) && msg.text.replace(/\[CQ:image,[^\]]*\]/g,'').trim()==='') return;
-    // 去重
     var hash = msg.group + '|' + msg.text;
     if (contentHashes[hash]) return;
     contentHashes[hash] = true;
@@ -724,15 +728,19 @@ body.darkmode .chat-text{color:#ddd}
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
 
-    // 机Bot → 群标签改成"服务器"
     var isBot = msg.sender === '\u673aBot';
-    var tagName = isBot ? '服务器消息' : msg.group; // 服务器 / 1群 / 2群
+    var tagName = isBot ? '\u670d\u52a1\u5668\u6d88\u606f' : msg.group;
     var tagCls = isBot ? 'server' : msg.cls;
+
+    // 清理 sender 名称，空则用 QQ 号
+    var displaySender = cleanName(msg.sender);
+    if (!displaySender && msg.userId) displaySender = 'QQ:' + msg.userId;
+    if (!displaySender) displaySender = '未知';
 
     div.innerHTML =
       '<span class="chat-group-tag ' + tagCls + '">' + tagName + '</span>' +
       '<span class="chat-time">' + t(msg.time) + '</span>' +
-      '<span class="chat-sender">' + esc(msg.sender) + '</span>' +
+      '<span class="chat-sender">' + esc(displaySender) + '</span>' +
       '<span class="chat-text">' + renderCQ(htmlDecode(msg.text)) + '</span>';
     msgs.appendChild(div);
     while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
@@ -746,10 +754,12 @@ body.darkmode .chat-text{color:#ddd}
         stat.textContent = '\uD83D\uDFE2';
         var ms = (data.data && data.data.messages) ? data.data.messages : [];
         ms.forEach(function(msg) {
+          var s = msg.sender||{};
           append({
             id: gi.id + '_' + msg.message_id,
             time: msg.time,
-            sender: (msg.sender||{}).card||(msg.sender||{}).nickname||msg.user_id,
+            sender: s.card||s.nickname||msg.user_id,
+            userId: msg.user_id,
             text: msg.raw_message||msg.message,
             group: gi.name,
             cls: gi.cls

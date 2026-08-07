@@ -528,57 +528,6 @@
 
     
     <article
-  id="post-赞助"
-  class="article article-type-post"
-  itemscope
-  itemprop="blogPost"
-  data-scroll-reveal
->
-  <div class="article-inner">
-    
-    <header class="article-header">
-       
-<h2 itemprop="name">
-  <a class="article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
-    >赞助腐竹</a> 
-</h2>
- 
-
-      
-    </header>
-     
-    <div class="article-meta">
-      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-date">
-  <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">2026-02-17</time>
-</a>    
-    </div>
-      
-    <div class="article-entry" itemprop="articleBody">
-       
-  <p>腐竹在尽力的保持服务器与机器人稳定运行，可不可以给我一点马内呢？🤤</p>
-<h2 id="微信打款"><a href="#微信打款" class="headerlink" title="微信打款"></a>微信打款</h2><img src="/images/wechat.jpg" alt="微信二维码" title="微信二维码" width="250">
-
-<h2 id="支付宝打款"><a href="#支付宝打款" class="headerlink" title="支付宝打款"></a>支付宝打款</h2><img src="/images/alipay.jpg" alt="支付宝二维码" title="支付宝二维码" width="250">
- 
-      <!-- reward -->
-      
-    </div>
-    
-
-    <!-- copyright -->
-    
-    <footer class="article-footer">
-       
-    </footer>
-  </div>
-
-   
-   
-  
-</article>
-
-    
-    <article
   id="post-进入服务器教程"
   class="article article-type-post"
   itemscope
@@ -755,6 +704,57 @@
 <li>生成 9 个不同的物品：<code>/getrandomitems</code></li>
 </ul>
 <h2 id="结尾"><a href="#结尾" class="headerlink" title="结尾"></a>结尾</h2><p>祝你玩得开心，中、高考加油！😉</p>
+ 
+      <!-- reward -->
+      
+    </div>
+    
+
+    <!-- copyright -->
+    
+    <footer class="article-footer">
+       
+    </footer>
+  </div>
+
+   
+   
+  
+</article>
+
+    
+    <article
+  id="post-赞助"
+  class="article article-type-post"
+  itemscope
+  itemprop="blogPost"
+  data-scroll-reveal
+>
+  <div class="article-inner">
+    
+    <header class="article-header">
+       
+<h2 itemprop="name">
+  <a class="article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
+    >赞助腐竹</a> 
+</h2>
+ 
+
+      
+    </header>
+     
+    <div class="article-meta">
+      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-date">
+  <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">2026-02-17</time>
+</a>    
+    </div>
+      
+    <div class="article-entry" itemprop="articleBody">
+       
+  <p>腐竹在尽力的保持服务器与机器人稳定运行，可不可以给我一点马内呢？🤤</p>
+<h2 id="微信打款"><a href="#微信打款" class="headerlink" title="微信打款"></a>微信打款</h2><img src="/images/wechat.jpg" alt="微信二维码" title="微信二维码" width="250">
+
+<h2 id="支付宝打款"><a href="#支付宝打款" class="headerlink" title="支付宝打款"></a>支付宝打款</h2><img src="/images/alipay.jpg" alt="支付宝二维码" title="支付宝二维码" width="250">
  
       <!-- reward -->
       
@@ -1419,6 +1419,12 @@ body.darkmode .chat-text{color:#ddd}
   function htmlDecode(s) { dec.innerHTML = s; return dec.value; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
+  // 清理不可见字符
+  function cleanName(s) {
+    s = (s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]+/g, '').trim();
+    return s;
+  }
+
   function renderCQ(text) {
     if (!text) return '';
     var h = '', last = 0, re = /\[CQ:(\w+),([^\]]*)\]/g, m;
@@ -1438,9 +1444,7 @@ body.darkmode .chat-text{color:#ddd}
 
   function append(msg) {
     if (seen[msg.id]) return;
-    // 纯图片跳过
     if (/^\[CQ:image,/.test(msg.text) && msg.text.replace(/\[CQ:image,[^\]]*\]/g,'').trim()==='') return;
-    // 去重
     var hash = msg.group + '|' + msg.text;
     if (contentHashes[hash]) return;
     contentHashes[hash] = true;
@@ -1449,15 +1453,19 @@ body.darkmode .chat-text{color:#ddd}
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
 
-    // 机Bot → 群标签改成"服务器"
     var isBot = msg.sender === '\u673aBot';
-    var tagName = isBot ? '服务器消息' : msg.group; // 服务器 / 1群 / 2群
+    var tagName = isBot ? '\u670d\u52a1\u5668\u6d88\u606f' : msg.group;
     var tagCls = isBot ? 'server' : msg.cls;
+
+    // 清理 sender 名称，空则用 QQ 号
+    var displaySender = cleanName(msg.sender);
+    if (!displaySender && msg.userId) displaySender = 'QQ:' + msg.userId;
+    if (!displaySender) displaySender = '未知';
 
     div.innerHTML =
       '<span class="chat-group-tag ' + tagCls + '">' + tagName + '</span>' +
       '<span class="chat-time">' + t(msg.time) + '</span>' +
-      '<span class="chat-sender">' + esc(msg.sender) + '</span>' +
+      '<span class="chat-sender">' + esc(displaySender) + '</span>' +
       '<span class="chat-text">' + renderCQ(htmlDecode(msg.text)) + '</span>';
     msgs.appendChild(div);
     while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
@@ -1471,10 +1479,12 @@ body.darkmode .chat-text{color:#ddd}
         stat.textContent = '\uD83D\uDFE2';
         var ms = (data.data && data.data.messages) ? data.data.messages : [];
         ms.forEach(function(msg) {
+          var s = msg.sender||{};
           append({
             id: gi.id + '_' + msg.message_id,
             time: msg.time,
-            sender: (msg.sender||{}).card||(msg.sender||{}).nickname||msg.user_id,
+            sender: s.card||s.nickname||msg.user_id,
+            userId: msg.user_id,
             text: msg.raw_message||msg.message,
             group: gi.name,
             cls: gi.cls
