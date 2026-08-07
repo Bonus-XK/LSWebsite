@@ -723,7 +723,7 @@
 </div>
 <style>
 .float-chat{position:fixed;right:20px;bottom:20px;width:300px;max-height:360px;background:#fff;border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.18);z-index:9999;display:flex;flex-direction:column;overflow:hidden;font-size:13px}
-body.darkmode .float-chat{background:#333;box-shadow:0 4px 24px rgba(0,0,0,.4)}
+body.darkmode .float-chat{background:#333}
 .float-chat-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0681d0;color:#fff;cursor:move;user-select:none;font-weight:600;font-size:14px}
 .float-chat-toggle{cursor:pointer;font-size:20px;line-height:1;margin-left:8px}
 .float-chat-body{display:block;flex:1;overflow:hidden}
@@ -740,9 +740,8 @@ body.darkmode .chat-text{color:#ddd}
 </style>
 <script>
 (function() {
-  var API = 'https://8.141.111.122/messages';
+  var API = 'https://8.141.111.122/get_group_msg_history?group_id=1061587459&count=30';
   var c = document.getElementById('float-chat');
-  var body = document.getElementById('chat-body');
   var msgs = document.getElementById('chat-messages');
   var stat = document.getElementById('chat-status');
   var min = document.getElementById('chat-minimize');
@@ -770,9 +769,12 @@ body.darkmode .chat-text{color:#ddd}
 
   function poll() {
     fetch(API).then(function(r) { return r.json(); }).then(function(data) {
-      stat.textContent = data.connected ? '\uD83D\uDFE2' : '\uD83D\uDD34';
-      if (data.messages) data.messages.forEach(append);
-      poll();
+      stat.textContent = '\uD83D\uDFE2';
+      var ms = (data.data && data.data.messages) ? data.data.messages : [];
+      ms.forEach(function(msg) {
+        append({ id: msg.message_id, time: msg.time, sender: (msg.sender||{}).card||(msg.sender||{}).nickname||msg.user_id, text: msg.raw_message||msg.message });
+      });
+      setTimeout(poll, 3000);
     }).catch(function() {
       stat.textContent = '\uD83D\uDD34';
       setTimeout(poll, 5000);
