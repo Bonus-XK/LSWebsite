@@ -264,9 +264,9 @@ body.darkmode .sidebar {
   gap: 1rem;
 }
 .article-meta .article-date {
-  color: var(--text-secondary);
+  color: var(--accent) !important;
   font-size: 0.8rem;
-  text-decoration: none;
+  text-decoration: none !important;
   background: var(--accent-soft);
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
@@ -275,8 +275,8 @@ body.darkmode .sidebar {
   transition: all var(--transition-fast);
 }
 .article-meta .article-date:hover {
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent) !important;
+  color: #fff !important;
   opacity: 1;
 }
 .article-meta a {
@@ -296,10 +296,10 @@ body.darkmode .sidebar {
 .archive-article-header .archive-article-date {
   order: 2;
   font-size: 0.78rem;
-  color: var(--text-secondary);
+  color: var(--accent) !important;
   white-space: nowrap;
   flex-shrink: 0;
-  text-decoration: none;
+  text-decoration: none !important;
   background: var(--accent-soft);
   padding: 0.25rem 0.7rem;
   border-radius: 20px;
@@ -308,8 +308,8 @@ body.darkmode .sidebar {
   transition: all var(--transition-fast);
 }
 .archive-article-header .archive-article-date:hover {
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent) !important;
+  color: #fff !important;
   opacity: 1;
 }
 .archive-article-header .archive-article-title {
