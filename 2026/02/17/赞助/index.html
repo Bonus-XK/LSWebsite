@@ -682,13 +682,17 @@ body.darkmode .chat-text{color:#ddd}
   document.onmousemove = function(e) { if (!d) return; c.style.left = (sl + e.clientX - sx) + 'px'; c.style.top = (st + e.clientY - sy) + 'px'; };
   document.onmouseup = function() { d = false; };
 
-  function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  var dec = document.createElement('textarea');
+  function htmlDecode(s) { dec.innerHTML = s; return dec.value; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
   function append(msg) {
     if (seen[msg.id]) return; seen[msg.id] = true;
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
-    div.innerHTML = '<span class="chat-time">' + t(msg.time) + '</span><span class="chat-sender">' + esc(msg.sender) + '</span><span class="chat-text">' + esc(msg.text) + '</span>';
+    var raw = htmlDecode(msg.text);
+    div.innerHTML = '<span class="chat-time">' + t(msg.time) + '</span><span class="chat-sender">' + esc(msg.sender) + '</span><span class="chat-text">' + esc(raw) + '</span>';
     msgs.appendChild(div);
     while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
     msgs.scrollTop = msgs.scrollHeight;
