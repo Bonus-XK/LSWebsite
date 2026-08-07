@@ -175,6 +175,9 @@ body {
 .chat-text {
   color: var(--color-text, #555);
 }
+.group-chat-widget {
+  margin-bottom: 4rem;
+}
 @-moz-keyframes status-pulse {
   0%, 100% {
     box-shadow: 0 0 4px rgba(76,175,80,0.4);
