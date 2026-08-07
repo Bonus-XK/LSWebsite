@@ -223,11 +223,11 @@
    
   <nav class="article-nav">
     
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
+      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-nav-link">
         <strong class="article-nav-caption">上一篇</strong>
         <div class="article-nav-title">
           
-            进入服务器教程
+            赞助腐竹
           
         </div>
       </a>
@@ -729,10 +729,13 @@ body.darkmode .float-chat{background:#333}
 .float-chat-body{display:block;flex:1;overflow:hidden}
 .float-chat.minimized .float-chat-body{display:none}
 .float-chat.minimized{max-height:none}
-.chat-messages{max-height:280px;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.chat-messages{max-height:280px;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
 .chat-placeholder{color:#999;text-align:center;padding:2rem 0;font-size:13px}
 .chat-message{line-height:1.6;word-break:break-all;border-bottom:1px solid #f0f0f0;padding:3px 0}
 body.darkmode .chat-message{border-bottom-color:#444}
+.chat-group-tag{font-size:10px;color:#fff;border-radius:3px;padding:0 4px;margin-right:4px;font-weight:500;display:inline-block;line-height:1.5}
+.chat-group-tag.g1{background:#0681d0}
+.chat-group-tag.g2{background:#e67e22}
 .chat-time{color:#aaa;margin-right:6px;font-size:11px}
 .chat-sender{color:#0681d0;margin-right:6px;font-weight:600}
 .chat-text{color:#333}
@@ -740,7 +743,10 @@ body.darkmode .chat-text{color:#ddd}
 </style>
 <script>
 (function() {
-  var API = 'https://8.141.111.122/get_group_msg_history?group_id=1061587459&count=30';
+  var GROUPS = [
+    { id: '1061587459', name: '1群', cls: 'g1' },
+    { id: '1083171623', name: '2群', cls: 'g2' }
+  ];
   var c = document.getElementById('float-chat');
   var msgs = document.getElementById('chat-messages');
   var stat = document.getElementById('chat-status');
@@ -760,53 +766,61 @@ body.darkmode .chat-text{color:#ddd}
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
-  // 清理 CQ 码，替换为可读格式
   function parseCQ(text) {
     if (!text) return '';
-    // 移除 CQ 码中的冗长 raw JSON
     text = text.replace(/\[CQ:(\w+),([^\]]*)\]/g, function(match, type, params) {
-      // 移除 raw={...} 和 chainCount=... 等冗长参数
       params = params.replace(/raw=\{.*?\}(,|$)/g, '').replace(/,?chainCount=\d+/g, '').replace(/,\s*$/g, '');
-      if (type === 'at') {
-        var qq = params.match(/qq=(\d+)/);
-        return qq ? '@' + qq[1] : '@某人';
-      }
-      if (type === 'face') {
-        return '[表情]';
-      }
-      if (type === 'image') {
-        return '[图片]';
-      }
+      if (type === 'at') { var qq = params.match(/qq=(\d+)/); return qq ? '@' + qq[1] : '@某人'; }
+      if (type === 'face') return '[表情]';
+      if (type === 'image') return '[图片]';
       return '[' + type + ']';
     });
     return text;
   }
+
+  // 全局消息队列，按时间排序后渲染
+  var pending = [];
+  var timer = null;
 
   function append(msg) {
     if (seen[msg.id]) return; seen[msg.id] = true;
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
     var raw = parseCQ(htmlDecode(msg.text));
-    div.innerHTML = '<span class="chat-time">' + t(msg.time) + '</span><span class="chat-sender">' + esc(msg.sender) + '</span><span class="chat-text">' + esc(raw) + '</span>';
+    div.innerHTML =
+      '<span class="chat-group-tag ' + msg.cls + '">' + msg.group + '</span>' +
+      '<span class="chat-time">' + t(msg.time) + '</span>' +
+      '<span class="chat-sender">' + esc(msg.sender) + '</span>' +
+      '<span class="chat-text">' + esc(raw) + '</span>';
     msgs.appendChild(div);
     while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function poll() {
-    fetch(API).then(function(r) { return r.json(); }).then(function(data) {
+  function pollGroup(gi) {
+    var url = 'https://8.141.111.122/get_group_msg_history?group_id=' + gi.id + '&count=10';
+    fetch(url).then(function(r) { return r.json(); }).then(function(data) {
       stat.textContent = '\uD83D\uDFE2';
       var ms = (data.data && data.data.messages) ? data.data.messages : [];
       ms.forEach(function(msg) {
-        append({ id: msg.message_id, time: msg.time, sender: (msg.sender||{}).card||(msg.sender||{}).nickname||msg.user_id, text: msg.raw_message||msg.message });
+        append({
+          id: gi.id + '_' + msg.message_id,
+          time: msg.time,
+          sender: (msg.sender||{}).card||(msg.sender||{}).nickname||msg.user_id,
+          text: msg.raw_message||msg.message,
+          group: gi.name,
+          cls: gi.cls
+        });
       });
-      setTimeout(poll, 3000);
     }).catch(function() {
       stat.textContent = '\uD83D\uDD34';
-      setTimeout(poll, 5000);
     });
   }
-  poll();
+
+  setInterval(function() {
+    GROUPS.forEach(pollGroup);
+  }, 3000);
+  GROUPS.forEach(pollGroup);
 })();
 </script>
 
