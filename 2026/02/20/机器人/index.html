@@ -25,7 +25,7 @@
       
 <link rel="stylesheet" href="/css/fonts/remixicon.css">
 
-      <link rel="stylesheet" href="/css/custom.css?v=1786116663973"> 
+      <link rel="stylesheet" href="/css/custom.css?v=1786117582689"> 
       <script src="https://cdn.staticfile.org/pace/1.2.4/pace.min.js"></script>
        
  
@@ -177,9 +177,9 @@
       </a>
     
     
-      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="article-nav-link">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
         <strong class="article-nav-caption">下一篇</strong>
-        <div class="article-nav-title">赞助腐竹</div>
+        <div class="article-nav-title">进入服务器教程</div>
       </a>
     
   </nav>
@@ -1062,7 +1062,7 @@ body.darkmode .chat-text { color: rgba(255,255,255,.82) }
   }
 
   function pollGroup(gi) {
-    fetch('https://8.141.111.122/get_group_msg_history?group_id=' + gi.id + '&count=10')
+    fetch('https://chat.lsfun.fun/get_group_msg_history?group_id=' + gi.id + '&count=10')
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (chatDot) { chatDot.classList.remove('disconnected'); }
