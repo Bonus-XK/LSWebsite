@@ -695,16 +695,14 @@ body.darkmode .chat-text{color:#ddd}
 </style>
 <script>
 (function() {
-  var GROUPS = [
-    { id: '1061587459', name: '1群', cls: 'g1' },
-    { id: '1083171623', name: '2群', cls: 'g2' }
-  ];
+  var GROUPS = [{ id:'1061587459', name:'1群', cls:'g1' },{ id:'1083171623', name:'2群', cls:'g2' }];
   var c = document.getElementById('float-chat');
   var msgs = document.getElementById('chat-messages');
   var stat = document.getElementById('chat-status');
   var min = document.getElementById('chat-minimize');
   var handle = document.getElementById('chat-drag-handle');
   var open = true;
+  var shown = {}; // msgId -> true
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '\u2212') : (c.classList.add('minimized'), min.textContent = '+'); };
   var d = false, sx, sy, sl, st;
@@ -713,65 +711,82 @@ body.darkmode .chat-text{color:#ddd}
   document.onmouseup = function() { d = false; };
 
   var dec = document.createElement('textarea');
-  function htmlDecode(s) { dec.innerHTML = s; return dec.value; }
+  function hd(s) { dec.innerHTML = s; return dec.value; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-  function cleanName(s) { return (s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]+/g,'').trim(); }
+  function cn(s) { return (s||'').replace(/[\u200B-\u200F\u2028-\u202F\uFEFF\u00A0]/g,'').trim(); }
 
-  function renderCQ(text) {
-    if (!text) return '';
-    var h = '', last = 0, re = /\[CQ:(\w+),([^\]]*)\]/g, m;
-    while ((m = re.exec(text)) !== null) {
-      h += esc(text.slice(last, m.index));
+  function rCQ(t) {
+    if (!t) return '';
+    var h = '', l = 0, re = /\[CQ:(\w+),([^\]]*)\]/g, m;
+    while ((m = re.exec(t)) !== null) {
+      h += esc(t.slice(l, m.index));
       if (m[1] === 'at') { var q = m[2].match(/qq=(\d+)/); h += q ? '@' + esc(q[1]) : '@某人'; }
       else if (m[1] === 'face') h += '[表情]';
       else if (m[1] === 'image') h += '[图片]';
-      last = m.index + m[0].length;
+      l = m.index + m[0].length;
     }
-    return h + esc(text.slice(last));
+    return h + esc(t.slice(l));
   }
 
-  function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function fmt(ts) { var d = new Date(ts*1000); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
 
-  // ======== 去重集合（永久去重） ========
-  var dedup = {};
+  // 所有待显示的消息先收集，去重后再统一渲染
+  var queue = [];
+  var flushTimer = null;
 
-  function tryAppend(raw) {
-    var key = raw.groupId + '|' + raw.text.trim();
-    if (dedup[key]) return;         // 已存在，跳过
-    dedup[key] = true;
+  function flush() {
+    if (!queue.length) return;
+    // 按时间排序
+    queue.sort(function(a,b) { return a.time - b.time; });
+    // 去重
+    var seen = {};
+    var unique = [];
+    queue.forEach(function(m) {
+      var k = m.msgId;
+      if (seen[k]) return;
+      seen[k] = true;
+      unique.push(m);
+    });
+    queue = [];
+    // 渲染
+    unique.forEach(render);
+  }
+
+  function render(m) {
+    var k = m.msgId;
+    if (shown[k]) return;
+    shown[k] = true;
 
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
-    var div = document.createElement('div'); div.className = 'chat-message';
-    var text = renderCQ(htmlDecode(raw.text));
+    var text = rCQ(hd(m.text));
     if (!text.trim() || /^\[图片\]$/.test(text.trim())) return;
 
-    var isBot = raw.sender === '\u673aBot';
-    var tagName = isBot ? '\u670d\u52a1\u5668\u6d88\u606f' : raw.group;
-    var tagCls = isBot ? 'server' : raw.cls;
-    var displaySender = cleanName(raw.sender) || (raw.userId ? 'QQ:' + raw.userId : '\u672a\u77e5');
+    var isBot = m.sender === '\u673aBot';
+    var tagName = isBot ? '\u670d\u52a1\u5668\u6d88\u606f' : m.group;
+    var tagCls = isBot ? 'server' : m.cls;
+    var disp = cn(m.sender) || (m.userId ? 'QQ:'+m.userId : '\u672a\u77e5');
 
+    var div = document.createElement('div'); div.className = 'chat-message';
     div.innerHTML =
-      '<span class="chat-group-tag ' + tagCls + '">' + tagName + '</span>' +
-      '<span class="chat-time">' + t(raw.time) + '</span>' +
-      '<span class="chat-sender">' + esc(displaySender) + '</span>' +
-      '<span class="chat-text">' + text + '</span>';
+      '<span class="chat-group-tag '+tagCls+'">'+tagName+'</span>'+
+      '<span class="chat-time">'+fmt(m.time)+'</span>'+
+      '<span class="chat-sender">'+esc(disp)+'</span>'+
+      '<span class="chat-text">'+text+'</span>';
     msgs.appendChild(div);
-    while (msgs.children.length > 50) {
-      msgs.removeChild(msgs.firstChild);
-    }
+    while (msgs.children.length > 50) msgs.removeChild(msgs.firstChild);
     msgs.scrollTop = msgs.scrollHeight;
   }
 
   function pollGroup(gi) {
-    fetch('https://8.141.111.122/get_group_msg_history?group_id=' + gi.id + '&count=10')
+    fetch('https://8.141.111.122/get_group_msg_history?group_id='+gi.id+'&count=10')
       .then(function(r) { return r.json(); })
       .then(function(data) {
         stat.textContent = '\uD83D\uDFE2';
         var ms = (data.data && data.data.messages) ? data.data.messages : [];
         ms.forEach(function(msg) {
           var s = msg.sender||{};
-          tryAppend({
-            groupId: gi.id,
+          queue.push({
+            msgId: gi.id+'_'+msg.message_id,
             time: msg.time,
             sender: s.card||s.nickname||msg.user_id,
             userId: msg.user_id,
@@ -780,6 +795,9 @@ body.darkmode .chat-text{color:#ddd}
             cls: gi.cls
           });
         });
+        // 去重后渲染
+        if (flushTimer) clearTimeout(flushTimer);
+        flushTimer = setTimeout(flush, 100);
       }).catch(function() { stat.textContent = '\uD83D\uDD34'; });
   }
 
