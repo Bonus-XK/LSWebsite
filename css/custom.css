@@ -78,7 +78,7 @@ body.darkmode .sidebar {
 .navbar .nav .nav-item-link {
   padding: 0.7rem 1.2rem;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-weight: 500;
   transition: var(--transition-fast);
   border-radius: 10px;
@@ -112,7 +112,7 @@ body.darkmode .sidebar {
   position: absolute;
   bottom: 0;
   width: 100%;
-  font-size: 1.8rem;
+  font-size: 2rem;
   padding-bottom: 0.8rem;
 }
 .navbar-bottom .nav-item-link {
@@ -176,11 +176,12 @@ body.darkmode .sidebar {
 .archive-article-inner {
   padding: 2rem 2.2rem;
   border-radius: var(--radius-lg);
+  font-size: 1.02rem;
 }
 .article-entry {
   padding: 2.2rem;
   line-height: 1.8;
-  font-size: 1rem;
+  font-size: 1.08rem;
   color: var(--text);
 }
 .article-entry h1,
@@ -246,7 +247,7 @@ body.darkmode .sidebar {
   padding: 2.2rem 2.2rem 0;
 }
 .article-header .article-title {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 800;
   color: var(--text);
   letter-spacing: -0.03em;
@@ -269,8 +270,25 @@ body.darkmode .sidebar {
 .article-footer {
   padding: 1.2rem 2.2rem 1.8rem;
 }
+.archive-article-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.archive-article-header .archive-article-date {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+.archive-article-header .archive-article-date:hover {
+  color: var(--accent);
+  opacity: 1;
+}
 .archive-article-header .archive-article-title {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
