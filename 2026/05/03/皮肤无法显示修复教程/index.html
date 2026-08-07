@@ -745,7 +745,6 @@ body.darkmode .chat-text{color:#ddd}
   var min = document.getElementById('chat-minimize');
   var handle = document.getElementById('chat-drag-handle');
   var open = true;
-  var shown = {}; // msgId -> true
 
   min.onclick = function(e) { e.stopPropagation(); open = !open; open ? (c.classList.remove('minimized'), min.textContent = '\u2212') : (c.classList.add('minimized'), min.textContent = '+'); };
   var d = false, sx, sy, sl, st;
@@ -773,32 +772,63 @@ body.darkmode .chat-text{color:#ddd}
 
   function fmt(ts) { var d = new Date(ts*1000); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
 
-  // 所有待显示的消息先收集，去重后再统一渲染
+  // ======== 三层防重复 ========
+  var shownMsgIds = {};    // 第1层：messageId 去重
+  var shownContent = {};   // 第2层：标准化内容去重
+  var collectKey = {};     // 第3层：采集阶段去重
+
+  // 标准化文本用于内容去重
+  function normalize(s) {
+    return (s||'').replace(/\s+/g,' ').replace(/\[CQ:face,[^\]]*\]/g,'').replace(/\[CQ:image,[^\]]*\]/g,'[图]').trim();
+  }
+
+  // 定期清理去重集合（每5分钟，保留最近200条）
+  setInterval(function() {
+    var keys = Object.keys(shownMsgIds);
+    if (keys.length > 200) {
+      var keep = keys.slice(-100);
+      var ns = {};
+      keep.forEach(function(k) { ns[k] = true; });
+      shownMsgIds = ns;
+    }
+    var ck = Object.keys(shownContent);
+    if (ck.length > 200) {
+      var ks = ck.slice(-100);
+      var nc = {};
+      ks.forEach(function(k) { nc[k] = true; });
+      shownContent = nc;
+    }
+  }, 300000);
+
   var queue = [];
   var flushTimer = null;
 
   function flush() {
     if (!queue.length) return;
-    // 按时间排序
-    queue.sort(function(a,b) { return a.time - b.time; });
-    // 去重
-    var seen = {};
+    // 第3层：采集阶段去重（msgId + 内容双重校验）
+    var dedup = {};
     var unique = [];
     queue.forEach(function(m) {
-      var k = m.msgId;
-      if (seen[k]) return;
-      seen[k] = true;
+      if (shownMsgIds[m.msgId]) return;    // 第1层
+      if (dedup[m.msgId]) return;
+      var nk = m.groupId + '|' + normalize(m.text);
+      if (shownContent[nk]) return;         // 第2层
+      if (dedup['c:'+nk]) return;
+      dedup[m.msgId] = true;
+      dedup['c:'+nk] = true;
       unique.push(m);
     });
     queue = [];
-    // 渲染
+    // 按时间排序
+    unique.sort(function(a,b) { return a.time - b.time; });
     unique.forEach(render);
   }
 
   function render(m) {
-    var k = m.msgId;
-    if (shown[k]) return;
-    shown[k] = true;
+    if (shownMsgIds[m.msgId]) return;
+    shownMsgIds[m.msgId] = true;
+    var nk = m.groupId + '|' + normalize(m.text);
+    shownContent[nk] = true;
 
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var text = rCQ(hd(m.text));
@@ -830,6 +860,7 @@ body.darkmode .chat-text{color:#ddd}
           var s = msg.sender||{};
           queue.push({
             msgId: gi.id+'_'+msg.message_id,
+            groupId: gi.id,
             time: msg.time,
             sender: s.card||s.nickname||msg.user_id,
             userId: msg.user_id,
@@ -838,11 +869,15 @@ body.darkmode .chat-text{color:#ddd}
             cls: gi.cls
           });
         });
-        // 去重后渲染
         if (flushTimer) clearTimeout(flushTimer);
-        flushTimer = setTimeout(flush, 100);
+        flushTimer = setTimeout(flush, 200);
       }).catch(function() { stat.textContent = '\uD83D\uDD34'; });
   }
+
+  // 加载时清空并重新初始化
+  shownMsgIds = {};
+  shownContent = {};
+  msgs.innerHTML = '<div class="chat-placeholder">正在连接群聊…</div>';
 
   setInterval(function() { GROUPS.forEach(pollGroup); }, 4000);
   GROUPS.forEach(pollGroup);
