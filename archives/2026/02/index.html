@@ -718,7 +718,7 @@ body.darkmode .chat-text{color:#ddd}
 
     // 机Bot → 群标签改成"服务器"
     var isBot = msg.sender === '\u673aBot';
-    var tagName = isBot ? '\u670d\u52a1\u5668' : msg.group; // 服务器 / 1群 / 2群
+    var tagName = isBot ? '服务器消息' : msg.group; // 服务器 / 1群 / 2群
     var tagCls = isBot ? 'server' : msg.cls;
 
     div.innerHTML =
