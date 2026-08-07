@@ -673,11 +673,33 @@ body.darkmode .chat-text{color:#ddd}
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
+  // 清理 CQ 码，替换为可读格式
+  function parseCQ(text) {
+    if (!text) return '';
+    // 移除 CQ 码中的冗长 raw JSON
+    text = text.replace(/\[CQ:(\w+),([^\]]*)\]/g, function(match, type, params) {
+      // 移除 raw={...} 和 chainCount=... 等冗长参数
+      params = params.replace(/raw=\{.*?\}(,|$)/g, '').replace(/,?chainCount=\d+/g, '').replace(/,\s*$/g, '');
+      if (type === 'at') {
+        var qq = params.match(/qq=(\d+)/);
+        return qq ? '@' + qq[1] : '@某人';
+      }
+      if (type === 'face') {
+        return '[表情]';
+      }
+      if (type === 'image') {
+        return '[图片]';
+      }
+      return '[' + type + ']';
+    });
+    return text;
+  }
+
   function append(msg) {
     if (seen[msg.id]) return; seen[msg.id] = true;
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
-    var raw = htmlDecode(msg.text);
+    var raw = parseCQ(htmlDecode(msg.text));
     div.innerHTML = '<span class="chat-time">' + t(msg.time) + '</span><span class="chat-sender">' + esc(msg.sender) + '</span><span class="chat-text">' + esc(raw) + '</span>';
     msgs.appendChild(div);
     while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
