@@ -482,6 +482,97 @@
 })();
 </script>
 
+<div class="group-chat-widget" id="group-chat">
+  <div class="group-chat-header" id="chat-toggle">
+    <i class="ri-message-3-line"></i> 群聊消息
+    <span class="chat-status" id="chat-status">⚫</span>
+  </div>
+  <div class="group-chat-body" id="chat-body" style="display:none">
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-placeholder">正在连接群聊…</div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var CHAT_SERVER = 'http://localhost:3456';
+  var chatBody = document.getElementById('chat-body');
+  var chatMessages = document.getElementById('chat-messages');
+  var chatStatus = document.getElementById('chat-status');
+  var toggle = document.getElementById('chat-toggle');
+  var isOpen = false;
+
+  // 点击标题折叠/展开
+  toggle.addEventListener('click', function() {
+    isOpen = !isOpen;
+    chatBody.style.display = isOpen ? 'block' : 'none';
+  });
+
+  // 格式化时间
+  function fmtTime(ts) {
+    var d = new Date(ts * 1000);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  // 添加消息到面板
+  function appendMsg(msg) {
+    var existing = document.getElementById('msg-' + msg.id);
+    if (existing) return;
+    var div = document.createElement('div');
+    div.className = 'chat-message';
+    div.id = 'msg-' + msg.id;
+    div.innerHTML =
+      '<span class="chat-time">' + fmtTime(msg.time) + '</span> ' +
+      '<span class="chat-sender">' + escapeHtml(msg.sender) + '</span>' +
+      '<span class="chat-text">' + escapeHtml(msg.text) + '</span>';
+    // 移除占位符
+    var placeholder = chatMessages.querySelector('.chat-placeholder');
+    if (placeholder) placeholder.remove();
+    chatMessages.appendChild(div);
+    // 限制最多 50 条
+    while (chatMessages.children.length > 50) {
+      chatMessages.removeChild(chatMessages.firstChild);
+    }
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // SSE 连接
+  var es = new EventSource(CHAT_SERVER + '/events');
+
+  es.addEventListener('status', function(e) {
+    var data = JSON.parse(e.data);
+    chatStatus.textContent = data.connected ? '🟢' : '🔴';
+  });
+
+  es.addEventListener('history', function(e) {
+    var msgs = JSON.parse(e.data);
+    if (msgs.length === 0) return;
+    msgs.forEach(appendMsg);
+    isOpen = true;
+    chatBody.style.display = 'block';
+  });
+
+  es.addEventListener('message', function(e) {
+    var msg = JSON.parse(e.data);
+    appendMsg(msg);
+    if (!isOpen) {
+      isOpen = true;
+      chatBody.style.display = 'block';
+    }
+  });
+
+  es.onerror = function() {
+    chatStatus.textContent = '🔴';
+  };
+})();
+</script>
+
 <nav class="navbar navbar-bottom">
   <ul class="nav">
     <li class="nav-item">
