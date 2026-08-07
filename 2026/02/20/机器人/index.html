@@ -722,7 +722,8 @@ body.darkmode .chat-placeholder { color: #888; }
   var minimizeBtn = document.getElementById('chat-minimize');
   var dragHandle = document.getElementById('chat-drag-handle');
   var isMinimized = false;
-  var es = null;
+  var seenIds = {};
+  var lastTime = 0;
 
   minimizeBtn.addEventListener('click', function(e) {
     e.stopPropagation();
@@ -753,7 +754,9 @@ body.darkmode .chat-placeholder { color: #888; }
   }
 
   function appendMsg(msg) {
-    if (document.getElementById('msg-' + msg.id)) return;
+    if (seenIds[msg.id]) return;
+    seenIds[msg.id] = true;
+    if (msg.time > lastTime) lastTime = msg.time;
     var ph = chatMessages.querySelector('.chat-placeholder');
     if (ph) ph.remove();
     var div = document.createElement('div');
@@ -762,7 +765,11 @@ body.darkmode .chat-placeholder { color: #888; }
       '<span class="chat-sender">' + escapeHtml(msg.sender) + '</span>' +
       '<span class="chat-text">' + escapeHtml(msg.text) + '</span>';
     chatMessages.appendChild(div);
-    while (chatMessages.children.length > 50) chatMessages.removeChild(chatMessages.firstChild);
+    while (chatMessages.children.length > 50) {
+      var first = chatMessages.firstChild;
+      if (first.id) delete seenIds[first.id.replace('msg-', '')];
+      chatMessages.removeChild(first);
+    }
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
@@ -770,26 +777,23 @@ body.darkmode .chat-placeholder { color: #888; }
     var div = document.createElement('div'); div.textContent = str; return div.innerHTML;
   }
 
-  function connect() {
-    if (es) es.close();
-    es = new EventSource(SERVER + '/events');
-    es.addEventListener('status', function(e) {
-      var d = JSON.parse(e.data);
-      chatStatus.textContent = d.connected ? '\uD83D\uDFE2' : '\uD83D\uDD34';
-    });
-    es.addEventListener('history', function(e) {
-      JSON.parse(e.data).forEach(appendMsg);
-    });
-    es.addEventListener('message', function(e) {
-      appendMsg(JSON.parse(e.data));
-    });
-    es.onerror = function() {
-      chatStatus.textContent = '\uD83D\uDD34';
-      es.close();
-      setTimeout(connect, 5000);
-    };
+  function poll() {
+    fetch(SERVER + '/messages')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        chatStatus.textContent = data.connected ? '\uD83D\uDFE2' : '\uD83D\uDD34';
+        if (data.messages && data.messages.length > 0) {
+          data.messages.forEach(appendMsg);
+        }
+        poll();
+      })
+      .catch(function() {
+        chatStatus.textContent = '\uD83D\uDD34';
+        setTimeout(poll, 5000);
+      });
   }
-  connect();
+
+  poll();
 })();
 </script>
 
