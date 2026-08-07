@@ -47,7 +47,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.65;
-  font-size: 16px;
+  font-size: 17px;
   transition: background var(--transition-slow), color var(--transition-slow);
 }
 body {
@@ -79,7 +79,7 @@ body.darkmode .sidebar {
 .navbar .nav .nav-item-link {
   padding: 0.7rem 1.2rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 500;
   transition: var(--transition-fast);
   border-radius: 10px;
@@ -177,12 +177,12 @@ body.darkmode .sidebar {
 .archive-article-inner {
   padding: 2rem 2.2rem;
   border-radius: var(--radius-lg);
-  font-size: 1.02rem;
+  font-size: 1.08rem;
 }
 .article-entry {
   padding: 2.2rem;
   line-height: 1.8;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: var(--text);
 }
 .article-entry h1,
@@ -198,15 +198,15 @@ body.darkmode .sidebar {
   margin-bottom: 1rem;
 }
 .article-entry h1 {
-  font-size: 2.2rem;
+  font-size: 2.4rem;
 }
 .article-entry h2 {
-  font-size: 1.7rem;
+  font-size: 1.85rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--glass-border);
 }
 .article-entry h3 {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
 }
 .article-entry p {
   margin-bottom: 1.2rem;
@@ -248,7 +248,7 @@ body.darkmode .sidebar {
   padding: 2.2rem 2.2rem 0;
 }
 .article-header .article-title {
-  font-size: 2.4rem;
+  font-size: 2.6rem;
   font-weight: 800;
   color: var(--text);
   letter-spacing: -0.03em;
@@ -256,7 +256,7 @@ body.darkmode .sidebar {
 }
 .article-header .article-meta {
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin-top: 0.6rem;
   display: flex;
   align-items: center;
@@ -264,7 +264,7 @@ body.darkmode .sidebar {
 }
 .article-header .article-meta .article-date {
   color: var(--text-tertiary);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   text-decoration: none;
 }
 .article-header .article-meta a {
@@ -283,7 +283,7 @@ body.darkmode .sidebar {
 }
 .archive-article-header .archive-article-date {
   order: 2;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-tertiary);
   white-space: nowrap;
   flex-shrink: 0;
@@ -292,7 +292,7 @@ body.darkmode .sidebar {
 .archive-article-header .archive-article-title {
   order: 1;
   flex: 1;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -321,7 +321,7 @@ a:hover {
 .article-entry code {
   border-radius: var(--radius);
   font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 .article-entry pre {
   padding: 1.2rem 1.4rem;
@@ -385,7 +385,7 @@ a:hover {
   transition: all var(--transition-fast);
   color: var(--text-secondary);
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 .page-nav a:hover {
   background: var(--accent);
@@ -401,7 +401,7 @@ a:hover {
 }
 .footer {
   color: var(--text-tertiary);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   padding: 2.5rem 0;
   text-align: center;
 }
@@ -420,7 +420,7 @@ a:hover {
   background: var(--accent-soft);
   color: var(--accent);
   border-radius: 20px;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 500;
   transition: all var(--transition-fast);
 }
@@ -438,7 +438,7 @@ a:hover {
   background: var(--accent-soft);
   color: var(--accent);
   border-radius: 12px;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 500;
   transition: all var(--transition-fast);
 }
@@ -512,7 +512,7 @@ body.darkmode ::-webkit-scrollbar-thumb:hover {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
 }
 .server-status-row {
   display: flex;
