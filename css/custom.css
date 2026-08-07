@@ -281,40 +281,47 @@ body.darkmode .sidebar {
 }
 .article-meta a {
   color: var(--text-secondary);
+  text-decoration: none !important;
 }
 .article-meta a:hover {
   color: var(--accent);
+  text-decoration: none !important;
 }
 .article-meta .word_count {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-}
-.article-meta .word_count .post-time {
   font-size: 0.78rem;
   color: var(--text-secondary);
   background: var(--accent-soft);
-  padding: 0.25rem 0.65rem;
-  border-radius: 16px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
   font-weight: 500;
+  white-space: nowrap;
 }
-.article-meta .word_count .post-time i {
-  margin-right: 0.2rem;
+.article-meta .word_count i {
+  margin-right: 0.15rem;
   color: var(--accent);
 }
-.article-meta .word_count .post-time .post-meta-item-text {
+.article-meta .word_count .post-meta-item-text {
   color: var(--text-secondary);
 }
-.article-meta .word_count .post-time .post-count {
+.article-meta .word_count .post-count {
   color: var(--accent);
   font-weight: 600;
+}
+.article-meta .word_count .post-time {
+  display: inline;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
 }
 .article-meta .article-category .article-category-link {
   font-size: 0.78rem;
   color: var(--accent) !important;
   background: var(--accent-soft);
-  padding: 0.25rem 0.65rem;
-  border-radius: 16px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
   font-weight: 500;
   text-decoration: none !important;
   transition: all var(--transition-fast);
@@ -322,6 +329,7 @@ body.darkmode .sidebar {
 .article-meta .article-category .article-category-link:hover {
   background: var(--accent) !important;
   color: #fff !important;
+  text-decoration: none !important;
 }
 .article-footer {
   padding: 1.2rem 2.2rem 1.8rem;
@@ -468,9 +476,11 @@ a:hover {
 }
 .footer a {
   color: var(--text-secondary);
+  text-decoration: none !important;
 }
 .footer a:hover {
   color: var(--accent);
+  text-decoration: none !important;
   opacity: 1;
 }
 .tag-cloud a,
