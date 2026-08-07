@@ -145,19 +145,19 @@
    
   <nav class="article-nav">
     
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
+      <a href="/2026/02/20/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="article-nav-link">
         <strong class="article-nav-caption">上一篇</strong>
         <div class="article-nav-title">
           
-            进入服务器教程
+            群内机器人使用教程
           
         </div>
       </a>
     
     
-      <a href="/2026/02/08/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D/" class="article-nav-link">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="article-nav-link">
         <strong class="article-nav-caption">下一篇</strong>
-        <div class="article-nav-title">服务器介绍</div>
+        <div class="article-nav-title">进入服务器教程</div>
       </a>
     
   </nav>
@@ -667,6 +667,8 @@ body.darkmode .chat-message{border-bottom-color:#444}
 .chat-sender{color:#0681d0;margin-right:6px;font-weight:600}
 .chat-text{color:#333}
 body.darkmode .chat-text{color:#ddd}
+.chat-img{max-width:200px;max-height:150px;display:block;margin:4px 0;border-radius:4px;cursor:pointer}
+.chat-img-link{display:inline-block}
 </style>
 <script>
 (function() {
@@ -691,34 +693,51 @@ body.darkmode .chat-text{color:#ddd}
   var dec = document.createElement('textarea');
   function htmlDecode(s) { dec.innerHTML = s; return dec.value; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-  function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
-  function parseCQ(text) {
+  // 返回 HTML 安全字符串
+  function renderCQ(text) {
     if (!text) return '';
-    text = text.replace(/\[CQ:(\w+),([^\]]*)\]/g, function(match, type, params) {
-      params = params.replace(/raw=\{.*?\}(,|$)/g, '').replace(/,?chainCount=\d+/g, '').replace(/,\s*$/g, '');
-      if (type === 'at') { var qq = params.match(/qq=(\d+)/); return qq ? '@' + qq[1] : '@某人'; }
-      if (type === 'face') return '[表情]';
-      if (type === 'image') return '[图片]';
-      return '[' + type + ']';
-    });
-    return text;
+    var h = '';
+    var last = 0;
+    var re = /\[CQ:(\w+),([^\]]*)\]/g;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      h += esc(text.slice(last, m.index));
+      var type = m[1];
+      var params = m[2];
+      if (type === 'at') {
+        var qq = params.match(/qq=(\d+)/);
+        h += qq ? '@' + esc(qq[1]) : '@某人';
+      } else if (type === 'face') {
+        h += '[表情]';
+      } else if (type === 'image') {
+        var url = params.match(/url=([^,\]]+)/);
+        if (url) {
+          var u = esc(url[1]);
+          h += '<a class="chat-img-link" href="' + u + '" target="_blank"><img class="chat-img" src="' + u + '" loading="lazy"></a>';
+        } else {
+          h += '[图片]';
+        }
+      } else {
+        h += '[' + esc(type) + ']';
+      }
+      last = m.index + m[0].length;
+    }
+    h += esc(text.slice(last));
+    return h;
   }
 
-  // 全局消息队列，按时间排序后渲染
-  var pending = [];
-  var timer = null;
+  function t(ts) { var d = new Date(ts * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
   function append(msg) {
     if (seen[msg.id]) return; seen[msg.id] = true;
     var ph = msgs.querySelector('.chat-placeholder'); if (ph) ph.remove();
     var div = document.createElement('div'); div.className = 'chat-message'; div.id = 'msg-' + msg.id;
-    var raw = parseCQ(htmlDecode(msg.text));
     div.innerHTML =
       '<span class="chat-group-tag ' + msg.cls + '">' + msg.group + '</span>' +
       '<span class="chat-time">' + t(msg.time) + '</span>' +
       '<span class="chat-sender">' + esc(msg.sender) + '</span>' +
-      '<span class="chat-text">' + esc(raw) + '</span>';
+      '<span class="chat-text">' + renderCQ(htmlDecode(msg.text)) + '</span>';
     msgs.appendChild(div);
     while (msgs.children.length > 50) { delete seen[msgs.firstChild.id.replace('msg-', '')]; msgs.removeChild(msgs.firstChild); }
     msgs.scrollTop = msgs.scrollHeight;
