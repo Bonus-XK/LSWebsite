@@ -25,7 +25,7 @@
       
 <link rel="stylesheet" href="/css/fonts/remixicon.css">
 
-      <link rel="stylesheet" href="/css/custom.css?v=1786161321366"> 
+      <link rel="stylesheet" href="/css/custom.css?v=1786170606010"> 
       <script src="https://cdn.staticfile.org/pace/1.2.4/pace.min.js"></script>
        
  
@@ -227,13 +227,13 @@
       <article class="archive-article archive-type-post">
   <div class="archive-article-inner">
     <header class="archive-article-header">
-      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="archive-article-date">
+      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="archive-article-date">
   <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">02/17</time>
 </a>
        
 <h2 itemprop="name">
-  <a class="archive-article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
-    >赞助腐竹</a> 
+  <a class="archive-article-title" href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/"
+    >进入服务器教程</a> 
 </h2>
  
 
@@ -248,13 +248,13 @@
       <article class="archive-article archive-type-post">
   <div class="archive-article-inner">
     <header class="archive-article-header">
-      <a href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/" class="archive-article-date">
+      <a href="/2026/02/17/%E8%B5%9E%E5%8A%A9/" class="archive-article-date">
   <time datetime="2026-02-17T08:00:00.000Z" itemprop="datePublished">02/17</time>
 </a>
        
 <h2 itemprop="name">
-  <a class="archive-article-title" href="/2026/02/17/%E8%BF%9B%E5%85%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B/"
-    >进入服务器教程</a> 
+  <a class="archive-article-title" href="/2026/02/17/%E8%B5%9E%E5%8A%A9/"
+    >赞助腐竹</a> 
 </h2>
  
 
@@ -1130,7 +1130,7 @@ body.darkmode .chat-text { color: rgba(255,255,255,.82) }
     var text = rCQ(hd(m.text));
     if (!text.trim() || /^\[图片\]$/.test(text.trim())) return;
 
-    var isBot = m.sender === '机Bot';
+    var isBot = m.sender === '机Bot' || m.sender === 'ChickenBot';
     var tagName = isBot ? '服务器消息' : m.group;
     var tagCls = isBot ? 'server' : m.cls;
     var disp = cn(m.sender) || (m.userId ? 'QQ:' + m.userId : '未知');
