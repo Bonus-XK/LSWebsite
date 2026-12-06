@@ -26,25 +26,20 @@
 <link rel="stylesheet" href="/css/fonts/remixicon.css">
 
       <link rel="stylesheet" href="/css/custom.css?v=1788176710833"> 
-      <script src="https://cdn.staticfile.org/pace/1.2.4/pace.min.js"></script>
-       
- 
 
-      <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bulma@5.0.1/bulma.min.css"
-      />
-      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.min.js"></script>
-
-      <!-- mermaid -->
+<style>
+#page-progress{position:fixed;top:0;left:0;width:0;height:2px;background:#3d85c6;z-index:2000;transition:width .25s ease,opacity .3s ease;pointer-events:none}
+</style>
+<script>
+(function(){var b=document.createElement("div");b.id="page-progress";
+(document.documentElement||document.body).appendChild(b);
+requestAnimationFrame(function(){b.style.width="60%"});
+window.addEventListener("load",function(){b.style.width="100%";
+setTimeout(function(){b.style.opacity="0"},250);setTimeout(function(){b.remove()},900)})})();
+</script>
+<!-- mermaid -->
       
-      <style>
-        .swal2-styled.swal2-confirm {
-          font-size: 1.6rem;
-        }
-      </style>
-
-      <style>
+<style>
         .search-form-wrap .local-search {
           background: rgba(255,255,255,.82) !important;
           backdrop-filter: blur(30px) saturate(1.8) !important;
@@ -295,7 +290,7 @@
 <nav class="navbar">
   
   <div class="logo">
-    <a href="/"><img src="/images/ayer-side.svg" alt="Let&#39;s Fun官方网站"></a>
+    <a href="/"><img src="/images/ayer-side.webp" alt="Let&#39;s Fun官方网站" decoding="async"></a>
   </div>
   
   <ul class="nav nav-main">
@@ -334,26 +329,6 @@
       </div>
       <div class="server-motd" id="server-motd-main"></div>
       <div class="server-version" id="server-version-main"></div>
-    </div>
-  </div>
-</div>
-
-<!-- 分服状态 -->
-<div class="server-status-widget">
-  <div class="server-status-header">
-    <i class="ri-server-line"></i> 分服状态
-  </div>
-  <div class="server-status-content">
-    <div class="server-status-info">
-      <div class="server-status-row">
-        <span class="status-indicator" id="status-dot-sub"></span>
-        <span id="status-text-sub">检测中…</span>
-      </div>
-      <div class="server-players" id="server-players-sub">
-        <i class="ri-user-line"></i> <span id="players-online-sub">-</span>/<span id="players-max-sub">-</span>
-      </div>
-      <div class="server-motd" id="server-motd-sub"></div>
-      <div class="server-version" id="server-version-sub"></div>
     </div>
   </div>
 </div>
@@ -440,8 +415,11 @@
     tryApi(0);
   }
 
-  queryServer('play.simpfun.cn:32308', 'main');
-  queryServer('second.lsfun.fun', 'sub');
+  function initStatus() {
+    queryServer('play.simpfun.cn:32308', 'main');
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(initStatus, { timeout: 3000 });
+  else window.addEventListener("load", function () { setTimeout(initStatus, 500); });
 })();
 </script>
 
@@ -475,13 +453,13 @@
   <div class="reward-box">
     
     <div class="reward-item">
-      <img class="reward-img" src="/images/alipay.jpg">
+      <img class="reward-img" src="/images/alipay.webp" width="700" height="1049" loading="lazy" decoding="async">
       <span class="reward-type">支付宝</span>
     </div>
     
     
     <div class="reward-item">
-      <img class="reward-img" src="/images/wechat.jpg">
+      <img class="reward-img" src="/images/wechat.webp" width="700" height="950" loading="lazy" decoding="async">
       <span class="reward-type">微信</span>
     </div>
     
@@ -510,121 +488,74 @@
   });
 </script>
 
-<script src="https://cdn.staticfile.org/jquery-modal/0.9.2/jquery.modal.min.js"></script>
-<link
-  rel="stylesheet"
-  href="https://cdn.staticfile.org/jquery-modal/0.9.2/jquery.modal.min.css"
-/>
-<script src="https://cdn.staticfile.org/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js"></script>
+<script src="/js/vendor/jquery.justifiedGallery.min.js"></script>
 
 <script src="/dist/main.js"></script>
 
 <!-- ImageViewer -->
- <!-- Root element of PhotoSwipe. Must have class pswp. -->
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
-
-    <!-- Background of PhotoSwipe. 
-         It's a separate element as animating opacity is faster than rgba(). -->
-    <div class="pswp__bg"></div>
-
-    <!-- Slides wrapper with overflow:hidden. -->
-    <div class="pswp__scroll-wrap">
-
-        <!-- Container that holds slides. 
-            PhotoSwipe keeps only 3 of them in the DOM to save memory.
-            Don't modify these 3 pswp__item elements, data is added later on. -->
-        <div class="pswp__container">
-            <div class="pswp__item"></div>
-            <div class="pswp__item"></div>
-            <div class="pswp__item"></div>
-        </div>
-
-        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
-        <div class="pswp__ui pswp__ui--hidden">
-
-            <div class="pswp__top-bar">
-
-                <!--  Controls are self-explanatory. Order can be changed. -->
-
-                <div class="pswp__counter"></div>
-
-                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
-
-                <button class="pswp__button pswp__button--share" style="display:none" title="Share"></button>
-
-                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
-
-                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
-
-                <!-- Preloader demo http://codepen.io/dimsemenov/pen/yyBWoR -->
-                <!-- element will get class pswp__preloader--active when preloader is running -->
-                <div class="pswp__preloader">
-                    <div class="pswp__preloader__icn">
-                        <div class="pswp__preloader__cut">
-                            <div class="pswp__preloader__donut"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-                <div class="pswp__share-tooltip"></div>
-            </div>
-
-            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
-            </button>
-
-            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
-            </button>
-
-            <div class="pswp__caption">
-                <div class="pswp__caption__center"></div>
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<link rel="stylesheet" href="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe.min.css">
-<link rel="stylesheet" href="https://cdn.staticfile.org/photoswipe/4.1.3/default-skin/default-skin.min.css">
-<script src="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe.min.js"></script>
-<script src="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe-ui-default.min.js"></script>
-
+ <!-- ImageViewer：PhotoSwipe 点击时才加载，不再阻塞首屏 -->
 <script>
-    function viewer_init() {
-        let pswpElement = document.querySelectorAll('.pswp')[0];
-        let $imgArr = document.querySelectorAll(('.article-entry img:not(.reward-img)'))
-
-        $imgArr.forEach(($em, i) => {
-            $em.onclick = () => {
-                // slider展开状态
-                // todo: 这样不好，后面改成状态
-                if (document.querySelector('.left-col.show')) return
-                let items = []
-                $imgArr.forEach(($em2, i2) => {
-                    let img = $em2.getAttribute('data-idx', i2)
-                    let src = $em2.getAttribute('data-target') || $em2.getAttribute('src')
-                    let title = $em2.getAttribute('alt')
-                    // 获得原图尺寸
-                    const image = new Image()
-                    image.src = src
-                    items.push({
-                        src: src,
-                        w: image.width || $em2.width,
-                        h: image.height || $em2.height,
-                        title: title
-                    })
-                })
-                var gallery = new PhotoSwipe(pswpElement, PhotoSwipeUI_Default, items, {
-                    index: parseInt(i)
-                });
-                gallery.init()
-            }
-        })
+(function () {
+  var assetsLoaded = false;
+  var waiters = [];
+  function loadCss(href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); }
+  function loadJs(src, cb) { var s = document.createElement("script"); s.src = src; s.onload = cb; s.onerror = cb; document.head.appendChild(s); }
+  function loadAssets(cb) {
+    if (assetsLoaded) return cb();
+    waiters.push(cb);
+    if (waiters.length > 1) return;
+    loadCss("/css/vendor/photoswipe.min.css");
+    loadCss("/css/vendor/default-skin.min.css");
+    loadJs("/js/vendor/photoswipe.min.js", function () {
+      loadJs("/js/vendor/photoswipe-ui-default.min.js", function () {
+        assetsLoaded = true;
+        var queue = waiters.slice(); waiters = [];
+        queue.forEach(function (fn) { fn(); });
+      });
+    });
+  }
+  function getPswpElement() {
+    var el = document.querySelector(".pswp");
+    if (el) return el;
+    var wrap = document.createElement("div");
+    wrap.className = "pswp";
+    wrap.setAttribute("tabindex", "-1");
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = '<div class="pswp__bg"></div><div class="pswp__scroll-wrap"><div class="pswp__container"><div class="pswp__item"></div><div class="pswp__item"></div><div class="pswp__item"></div></div><div class="pswp__ui pswp__ui--hidden"><div class="pswp__top-bar"><div class="pswp__counter"></div><button class="pswp__button pswp__button--close" title="Close (Esc)"></button><button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button><button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button><div class="pswp__preloader"><div class="pswp__preloader__icn"><div class="pswp__preloader__cut"><div class="pswp__preloader__donut"></div></div></div></div></div><div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap"><div class="pswp__share-tooltip"></div></div><button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button><button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button><div class="pswp__caption"><div class="pswp__caption__center"></div></div></div></div>';
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+  function openViewer(index) {
+    var imgs = document.querySelectorAll(".article-entry img:not(.reward-img)");
+    var items = [];
+    for (var i = 0; i < imgs.length; i++) {
+      var em = imgs[i];
+      var src = em.getAttribute("data-target") || em.getAttribute("src");
+      items.push({
+        src: src,
+        w: em.naturalWidth || em.width || 1200,
+        h: em.naturalHeight || em.height || 800,
+        title: em.getAttribute("alt") || ""
+      });
     }
-    viewer_init()
+    var gallery = new PhotoSwipe(getPswpElement(), PhotoSwipeUI_Default, items, { index: index });
+    gallery.init();
+  }
+  function bind() {
+    var imgs = document.querySelectorAll(".article-entry img:not(.reward-img)");
+    for (var i = 0; i < imgs.length; i++) {
+      (function (idx, em) {
+        em.style.cursor = "zoom-in";
+        em.addEventListener("click", function () {
+          if (document.querySelector(".left-col.show")) return;
+          loadAssets(function () { openViewer(idx); });
+        });
+      })(i, imgs[i]);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
 </script> 
 <!-- MathJax -->
 
@@ -636,69 +567,79 @@
 
 <!-- ClickBoom1 -->
 
-<script src="https://cdn.staticfile.org/animejs/3.2.1/anime.min.js"></script>
 
-<script src="/js/clickBoom1.js"></script>
+<script>
+(function () {
+  function loadClickBoom() {
+    var anime = document.createElement("script");
+    anime.src = "/js/vendor/anime.min.js";
+    anime.onload = function () {
+      var boom = document.createElement("script");
+      boom.src = "/js/clickBoom1.js";
+      document.body.appendChild(boom);
+    };
+    document.body.appendChild(anime);
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(loadClickBoom, { timeout: 4000 });
+  else window.addEventListener("load", function () { setTimeout(loadClickBoom, 800); });
+})();
+</script>
  
 <!-- ClickBoom2 -->
 
 <!-- CodeCopy -->
  
 <link rel="stylesheet" href="/css/clipboard.css">
- <script src="https://cdn.staticfile.org/clipboard.js/2.0.10/clipboard.min.js"></script>
+
 <script>
-  function wait(callback, seconds) {
-    var timelag = null;
-    timelag = window.setTimeout(callback, seconds);
+(function () {
+  function wait(cb, ms) { window.setTimeout(cb, ms); }
+  function setupCopyCode() {
+    var copyHtml = '<button class="btn-copy" data-clipboard-snippet=""><i class="ri-file-copy-2-line"></i><span>COPY</span></button>';
+    $(".highlight .code pre").before(copyHtml);
+    $(".article pre code").before(copyHtml);
+    var clipboard = new ClipboardJS(".btn-copy", {
+      target: function (trigger) { return trigger.nextElementSibling; }
+    });
+    clipboard.on("success", function (e) {
+      var $btn = $(e.trigger);
+      $btn.addClass("copied");
+      var $icon = $($btn.find("i"));
+      $icon.removeClass("ri-file-copy-2-line").addClass("ri-checkbox-circle-line");
+      var $span = $($btn.find("span"));
+      $span[0].innerText = "COPIED";
+      wait(function () {
+        $icon.removeClass("ri-checkbox-circle-line").addClass("ri-file-copy-2-line");
+        $span[0].innerText = "COPY";
+      }, 2000);
+    });
+    clipboard.on("error", function (e) {
+      e.clearSelection();
+      var $btn = $(e.trigger);
+      $btn.addClass("copy-failed");
+      var $icon = $($btn.find("i"));
+      $icon.removeClass("ri-file-copy-2-line").addClass("ri-time-line");
+      var $span = $($btn.find("span"));
+      $span[0].innerText = "COPY FAILED";
+      wait(function () {
+        $icon.removeClass("ri-time-line").addClass("ri-file-copy-2-line");
+        $span[0].innerText = "COPY";
+      }, 2000);
+    });
   }
-  !function (e, t, a) {
-    var initCopyCode = function(){
-      var copyHtml = '';
-      copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
-      copyHtml += '<i class="ri-file-copy-2-line"></i><span>COPY</span>';
-      copyHtml += '</button>';
-      $(".highlight .code pre").before(copyHtml);
-      $(".article pre code").before(copyHtml);
-      var clipboard = new ClipboardJS('.btn-copy', {
-        target: function(trigger) {
-          return trigger.nextElementSibling;
-        }
-      });
-      clipboard.on('success', function(e) {
-        let $btn = $(e.trigger);
-        $btn.addClass('copied');
-        let $icon = $($btn.find('i'));
-        $icon.removeClass('ri-file-copy-2-line');
-        $icon.addClass('ri-checkbox-circle-line');
-        let $span = $($btn.find('span'));
-        $span[0].innerText = 'COPIED';
-        
-        wait(function () { // 等待两秒钟后恢复
-          $icon.removeClass('ri-checkbox-circle-line');
-          $icon.addClass('ri-file-copy-2-line');
-          $span[0].innerText = 'COPY';
-        }, 2000);
-      });
-      clipboard.on('error', function(e) {
-        e.clearSelection();
-        let $btn = $(e.trigger);
-        $btn.addClass('copy-failed');
-        let $icon = $($btn.find('i'));
-        $icon.removeClass('ri-file-copy-2-line');
-        $icon.addClass('ri-time-line');
-        let $span = $($btn.find('span'));
-        $span[0].innerText = 'COPY FAILED';
-        
-        wait(function () { // 等待两秒钟后恢复
-          $icon.removeClass('ri-time-line');
-          $icon.addClass('ri-file-copy-2-line');
-          $span[0].innerText = 'COPY';
-        }, 2000);
-      });
-    }
-    initCopyCode();
-  }(window, document);
+  function initCopyCode() {
+    if (!document.querySelector(".highlight, .article pre code")) return;
+    if (window.ClipboardJS) return setupCopyCode();
+    var s = document.createElement("script");
+    s.src = "/js/vendor/clipboard.min.js";
+    s.onload = setupCopyCode;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initCopyCode);
+  else initCopyCode();
+})();
 </script>
+
  
 <!-- CanvasBackground -->
  
@@ -714,7 +655,8 @@
     
     
 
-    <div class="float-chat" id="float-chat">
+    <!-- 群聊消息组件已停用：把下面这段取消注释即可恢复
+<div class="float-chat" id="float-chat">
   <div class="float-chat-header" id="chat-drag-handle">
     <div class="chat-header-left">
       <span class="chat-dot" id="chat-dot"></span>
@@ -1149,10 +1091,21 @@ body.darkmode .chat-text { color: rgba(255,255,255,.82) }
   shownContent = {};
   msgs.innerHTML = '<div class="chat-placeholder"><div class="chat-placeholder-dot"></div>正在连接群聊…</div>';
 
-  setInterval(function() { GROUPS.forEach(pollGroup); }, 4000);
-  GROUPS.forEach(pollGroup);
+  var chatStarted = false;
+  function startChat() {
+    if (chatStarted) return;
+    chatStarted = true;
+    GROUPS.forEach(pollGroup);
+    setInterval(function () { if (!document.hidden) GROUPS.forEach(pollGroup); }, 4000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) GROUPS.forEach(pollGroup);
+    });
+  }
+  if (document.readyState === "complete") startChat();
+  else window.addEventListener("load", startChat);
 })();
 </script>
+-->
 
   </div>
 </body>

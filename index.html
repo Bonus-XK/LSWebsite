@@ -25,26 +25,23 @@
       
 <link rel="stylesheet" href="/css/fonts/remixicon.css">
 
-      <link rel="stylesheet" href="/css/custom.css?v=1788176710840"> 
-      <script src="https://cdn.staticfile.org/pace/1.2.4/pace.min.js"></script>
-       
- 
+      <link rel="stylesheet" href="/css/custom.css?v=1788176710840">
+      <link rel="preload" as="image" href="/images/cover2.webp" fetchpriority="high" />
+      <link rel="preload" as="font" type="font/woff2" href="/css/fonts/remixicon.woff2" crossorigin /> 
 
-      <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bulma@5.0.1/bulma.min.css"
-      />
-      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.min.js"></script>
-
-      <!-- mermaid -->
+<style>
+#page-progress{position:fixed;top:0;left:0;width:0;height:2px;background:#3d85c6;z-index:2000;transition:width .25s ease,opacity .3s ease;pointer-events:none}
+</style>
+<script>
+(function(){var b=document.createElement("div");b.id="page-progress";
+(document.documentElement||document.body).appendChild(b);
+requestAnimationFrame(function(){b.style.width="60%"});
+window.addEventListener("load",function(){b.style.width="100%";
+setTimeout(function(){b.style.opacity="0"},250);setTimeout(function(){b.remove()},900)})})();
+</script>
+<!-- mermaid -->
       
-      <style>
-        .swal2-styled.swal2-confirm {
-          font-size: 1.6rem;
-        }
-      </style>
-
-      <style>
+<style>
         .search-form-wrap .local-search {
           background: rgba(255,255,255,.82) !important;
           backdrop-filter: blur(30px) saturate(1.8) !important;
@@ -124,7 +121,7 @@
     
   <div class="cover-frame">
     <div class="bg-box">
-      <img src="/images/cover2.jpg" alt="image frame" />
+      <img src="/images/cover2.webp" alt="image frame" width="1456" height="816" fetchpriority="high" decoding="async" />
     </div>
     <div class="cover-inner text-center text-white">
       <h1><a href="/">Let&#39;s Fun官方网站</a></h1>
@@ -145,7 +142,7 @@
 
 
 
-<script src="https://cdn.staticfile.org/typed.js/2.0.12/typed.min.js"></script>
+<script src="/js/vendor/typed.min.js"></script>
 
 
 <!-- Subtitle -->
@@ -254,57 +251,57 @@
 <h2 id="方法一：手动安装模组"><a href="#方法一：手动安装模组" class="headerlink" title="方法一：手动安装模组"></a>方法一：手动安装模组</h2><p>都开挂了，你的 Minecraft 肯定有一个模组加载器，我这里用 PCL2，Fabric 加载器演示：</p>
 <ol>
 <li><p>打开你的启动器</p>
-<p><img src="/images/1.png" alt="双击启动器本体"></p>
+<p><img src="/images/1.webp" alt="双击启动器本体" width="480" height="323" loading="lazy" decoding="async"></p>
 </li>
 <li><p>点击标题上的下载按钮</p>
-<p><img src="/images/2.png" alt="点击下载"></p>
+<p><img src="/images/2.webp" alt="点击下载" width="1062" height="130" loading="lazy" decoding="async"></p>
 </li>
 <li><p>从”Mod”下载”万用皮肤补丁”</p>
-<p><img src="/images/skinfix/1.png" alt="选好版本，选好加载器"></p>
+<p><img src="/images/skinfix/1.webp" alt="选好版本，选好加载器" width="862" height="430" loading="lazy" decoding="async"></p>
 </li>
 <li><p>选择图标加载快的，点靠上的版本下载</p>
-<p><img src="/images/skinfix/2.png" alt="最新版本"></p>
+<p><img src="/images/skinfix/2.webp" alt="最新版本" width="1060" height="516" loading="lazy" decoding="async"></p>
 </li>
 <li><p>选择游戏 Mod 文件夹，点击下载即可</p>
-<p><img src="/images/skinfix/3.png" alt="选择路径"></p>
+<p><img src="/images/skinfix/3.webp" alt="选择路径" width="944" height="592" loading="lazy" decoding="async"></p>
 </li>
 <li><p>等待下载完毕，启动游戏！</p>
-<p><img src="/images/skinfix/4.png" alt="下载完毕！"></p>
+<p><img src="/images/skinfix/4.webp" alt="下载完毕！" width="519" height="42" loading="lazy" decoding="async"></p>
 </li>
 </ol>
 <h2 id="方法二：在服务器手动上传皮肤"><a href="#方法二：在服务器手动上传皮肤" class="headerlink" title="方法二：在服务器手动上传皮肤"></a>方法二：在服务器手动上传皮肤</h2><p>如果你没有模组加载器，你可以自行在服务器上传皮肤，请往下看：</p>
 <ol>
 <li><p>进入服务器，输入 <code>/skin upload</code> 或手动进入<a target="_blank" rel="noopener" href="https://skinsrestorer.net/upload">上传站</a></p>
-<p><img src="/images/skinfix/5.png" alt="输入指令"></p>
+<p><img src="/images/skinfix/5.webp" alt="输入指令" width="667" height="113" loading="lazy" decoding="async"></p>
 </li>
 <li><p>进入网站，正常你会看到下图界面（已汉化）</p>
-<p><img src="/images/skinfix/6.png" alt="汉化截图"></p>
+<p><img src="/images/skinfix/6.webp" alt="汉化截图" width="1440" height="1265" loading="lazy" decoding="async"></p>
 </li>
 <li><p>拖拽你的皮肤到图片中的地方（或点击”Browse files”选择皮肤，5MB 以内的 PNG 格式！）</p>
-<p><img src="/images/skinfix/7.png" alt="Drag &amp; drop skin file here!"></p>
+<p><img src="/images/skinfix/7.webp" alt="Drag &amp; drop skin file here!" width="652" height="319" loading="lazy" decoding="async"></p>
 </li>
 <li><p>选择你的皮肤模型（默认自动检测，粗手臂或史蒂夫选 Classic，细手臂或艾利克斯选 Slim）</p>
-<p><img src="/images/skinfix/8.png" alt="选择模型"></p>
+<p><img src="/images/skinfix/8.webp" alt="选择模型" width="683" height="73" loading="lazy" decoding="async"></p>
 </li>
 <li><p>选择上传方式（不懂的无脑选 Axolotl 上传方式！）</p>
 </li>
 <li><p>选择披风（目前仅支持官方披风）</p>
-<p><img src="/images/skinfix/9.png" alt="选择披风"></p>
+<p><img src="/images/skinfix/9.webp" alt="选择披风" width="348" height="783" loading="lazy" decoding="async"></p>
 </li>
 <li><p>点击”Generate &#x2F;skin url”，等一会下面就会蹦出来一条指令，点击”Copy”</p>
-<p><img src="/images/skinfix/10.png" alt="Generate!"></p>
+<p><img src="/images/skinfix/10.webp" alt="Generate!" width="685" height="85" loading="lazy" decoding="async"></p>
 </li>
 <li><p>在游戏内输入或粘贴你复制的指令，最后按下回车，大功告成！</p>
-<p><img src="/images/skinfix/11.png" alt="&quot;嘭！&quot;（图中是腐竹皮肤）"></p>
+<p><img src="/images/skinfix/11.webp" alt="&quot;嘭！&quot;（图中是腐竹皮肤）" width="755" height="137" loading="lazy" decoding="async"></p>
 </li>
 </ol>
 <h2 id="方法三：全局皮肤大法"><a href="#方法三：全局皮肤大法" class="headerlink" title="方法三：全局皮肤大法"></a>方法三：全局皮肤大法</h2><p>麻烦？试试这个！（PCL2 功能）</p>
 <ol>
 <li><p>打开官方 PCL2，来到”启动”页，点击你的头像</p>
-<p><img src="/images/skinfix/12.png" alt="点下头"></p>
+<p><img src="/images/skinfix/12.webp" alt="点下头" width="366" height="185" loading="lazy" decoding="async"></p>
 </li>
 <li><p>自动跳转到设置页，往下滑，找到离线皮肤</p>
-<p><img src="/images/skinfix/13.png" alt="点开它"></p>
+<p><img src="/images/skinfix/13.webp" alt="点开它" width="895" height="174" loading="lazy" decoding="async"></p>
 </li>
 </ol>
 <blockquote>
@@ -312,10 +309,10 @@
 </blockquote>
 <ol start="3">
 <li><p>选择你想要的皮肤，也可以自行上传皮肤</p>
-<p><img src="/images/skinfix/14.png" alt="选择皮肤"></p>
+<p><img src="/images/skinfix/14.webp" alt="选择皮肤" width="944" height="592" loading="lazy" decoding="async"></p>
 </li>
 <li><p>选择皮肤种类（非自定义皮肤可跳过）</p>
-<p><img src="/images/skinfix/15.png" alt="我是什么？"></p>
+<p><img src="/images/skinfix/15.webp" alt="我是什么？" width="655" height="248" loading="lazy" decoding="async"></p>
 </li>
 <li><p>大功告成！</p>
 </li>
@@ -609,9 +606,9 @@
     <div class="article-entry" itemprop="articleBody">
        
   <p>腐竹在尽力的保持服务器与机器人稳定运行，可不可以给我一点马内呢？🤤</p>
-<h2 id="微信打款"><a href="#微信打款" class="headerlink" title="微信打款"></a>微信打款</h2><img src="/images/wechat.jpg" alt="微信二维码" title="微信二维码" width="250">
+<h2 id="微信打款"><a href="#微信打款" class="headerlink" title="微信打款"></a>微信打款</h2><img src="/images/wechat.webp" alt="微信二维码" title="微信二维码" width="250" loading="lazy" decoding="async">
 
-<h2 id="支付宝打款"><a href="#支付宝打款" class="headerlink" title="支付宝打款"></a>支付宝打款</h2><img src="/images/alipay.jpg" alt="支付宝二维码" title="支付宝二维码" width="250">
+<h2 id="支付宝打款"><a href="#支付宝打款" class="headerlink" title="支付宝打款"></a>支付宝打款</h2><img src="/images/alipay.webp" alt="支付宝二维码" title="支付宝二维码" width="250" loading="lazy" decoding="async">
  
       <!-- reward -->
       
@@ -742,16 +739,16 @@
 <h2 id="Step-2：下载游戏本体"><a href="#Step-2：下载游戏本体" class="headerlink" title="Step 2：下载游戏本体"></a>Step 2：下载游戏本体</h2><p>要启动游戏，必须要先有游戏！这里用 PCL2 做演示：</p>
 <ol>
 <li><p>双击启动器主体</p>
-<p><img src="/images/1.png" alt="双击启动器主体"></p>
+<p><img src="/images/1.webp" alt="双击启动器主体" width="480" height="323" loading="lazy" decoding="async"></p>
 </li>
 <li><p>点击标题上的下载按钮</p>
-<p><img src="/images/2.png" alt="点击下载"></p>
+<p><img src="/images/2.webp" alt="点击下载" width="1062" height="130" loading="lazy" decoding="async"></p>
 </li>
 <li><p>从”原版游戏”下载 1.21.11，老电脑可从整合包下载”Fabulously Optimized”整合包</p>
-<p><img src="/images/3.png" alt="选择版本"></p>
+<p><img src="/images/3.webp" alt="选择版本" width="1075" height="639" loading="lazy" decoding="async"></p>
 </li>
 <li><p>需要加模组可添加 Fabric、Forge 或 NeoForge，推荐使用 Fabric，可加入外挂等辅助模组（务必添加 Fabric API）</p>
-<p><img src="/images/4.png" alt="选择模组加载器（可不选）"></p>
+<p><img src="/images/4.webp" alt="选择模组加载器（可不选）" width="875" height="578" loading="lazy" decoding="async"></p>
 </li>
 <li><p>点击下载，不久后将会在”启动”页看到下载的游戏</p>
 </li>
@@ -759,33 +756,33 @@
 <h2 id="Step-3：添加账号"><a href="#Step-3：添加账号" class="headerlink" title="Step 3：添加账号"></a>Step 3：添加账号</h2><p>如果没有账号，就不能启动游戏，就像车没有轮子，现在来一起添加账号吧！</p>
 <ol>
 <li><p>选择正版或离线账号（两种账号解释可在<a target="_blank" rel="noopener" href="https://lsw-bad.pages.dev/2026/02/08/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D/">服务器介绍</a>查看）</p>
-<p><img src="/images/5.1.png" alt="正版账号"></p>
-<p><img src="/images/5.2.png" alt="离线账号"></p>
+<p><img src="/images/5.1.webp" alt="正版账号" width="375" height="422" loading="lazy" decoding="async"></p>
+<p><img src="/images/5.2.webp" alt="离线账号" width="373" height="405" loading="lazy" decoding="async"></p>
 </li>
 <li><p>离线账号：输入账号名即可加入；正版账号：按照启动器步骤登录</p>
 </li>
 </ol>
 <h2 id="Step-4：启动游戏"><a href="#Step-4：启动游戏" class="headerlink" title="Step 4：启动游戏"></a>Step 4：启动游戏</h2><p>现在，点击下方的”启动游戏”，启动器会要求您安装 Java，点击”自动下载”，等待游戏启动即可。</p>
-<p><img src="/images/6.png" alt="启动游戏"></p>
-<p><img src="/images/7.png" alt="安装 Java"></p>
+<p><img src="/images/6.webp" alt="启动游戏" width="366" height="180" loading="lazy" decoding="async"></p>
+<p><img src="/images/7.webp" alt="安装 Java" width="726" height="208" loading="lazy" decoding="async"></p>
 <h2 id="Step-5：进入服务器"><a href="#Step-5：进入服务器" class="headerlink" title="Step 5：进入服务器"></a>Step 5：进入服务器</h2><p>请依次点击：</p>
 <ol>
 <li><p>多人游戏</p>
-<p><img src="/images/8.png" alt="多人游戏"></p>
+<p><img src="/images/8.webp" alt="多人游戏" width="706" height="385" loading="lazy" decoding="async"></p>
 </li>
 <li><p>添加服务器</p>
-<p><img src="/images/9.png" alt="添加服务器"></p>
+<p><img src="/images/9.webp" alt="添加服务器" width="1440" height="361" loading="lazy" decoding="async"></p>
 </li>
 <li><p>第二个输入框，输入服务器地址（地址可查看<a target="_blank" rel="noopener" href="https://lsw-bad.pages.dev/2026/02/08/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%8B%E7%BB%8D/">服务器介绍</a>）</p>
-<p><img src="/images/10.png" alt="填入对应信息"></p>
+<p><img src="/images/10.webp" alt="填入对应信息" width="856" height="519" loading="lazy" decoding="async"></p>
 </li>
 <li><p>完成</p>
 </li>
 <li><p>Minecraft 服务器（新添加的那个）</p>
-<p><img src="/images/11.png" alt="双击 Minecraft 服务器"></p>
+<p><img src="/images/11.webp" alt="双击 Minecraft 服务器" width="826" height="168" loading="lazy" decoding="async"></p>
 </li>
 <li><p>加入服务器</p>
-<p><img src="/images/12.png" alt="加入中"></p>
+<p><img src="/images/12.webp" alt="加入中" width="1132" height="761" loading="lazy" decoding="async"></p>
 </li>
 </ol>
 <h2 id="Step-6：注册与登录"><a href="#Step-6：注册与登录" class="headerlink" title="Step 6：注册与登录"></a>Step 6：注册与登录</h2><p>进入服务器后，为防止机器人，需要注册和登录。登录并不难，只要输入一些指令即可。</p>
@@ -935,7 +932,7 @@
 </blockquote>
 <h2 id="结尾"><a href="#结尾" class="headerlink" title="结尾"></a>结尾</h2><p>感觉怎么样？是不是很不错？那赶紧加入服务器，让我们一起 <span style="color:red"><em>“Fun”</em></span> 起来吧！</p>
 <h3 id="QQ-群：1061587459"><a href="#QQ-群：1061587459" class="headerlink" title="QQ 群：1061587459"></a><a target="_blank" rel="noopener" href="https://qm.qq.com/q/zTpWHJfmb6">QQ 群：1061587459</a></h3><div style="text-align: center;">
-  <img src="/images/QRCode.jpg" alt="群二维码" style="max-width: 100%;" width="300">
+  <img src="/images/QRCode.webp" alt="群二维码" style="max-width: 100%;" width="300" loading="lazy" decoding="async">
 </div>
  
       <!-- reward -->
@@ -1012,7 +1009,7 @@
 <nav class="navbar">
   
   <div class="logo">
-    <a href="/"><img src="/images/ayer-side.svg" alt="Let&#39;s Fun官方网站"></a>
+    <a href="/"><img src="/images/ayer-side.webp" alt="Let&#39;s Fun官方网站" decoding="async"></a>
   </div>
   
   <ul class="nav nav-main">
@@ -1051,26 +1048,6 @@
       </div>
       <div class="server-motd" id="server-motd-main"></div>
       <div class="server-version" id="server-version-main"></div>
-    </div>
-  </div>
-</div>
-
-<!-- 分服状态 -->
-<div class="server-status-widget">
-  <div class="server-status-header">
-    <i class="ri-server-line"></i> 分服状态
-  </div>
-  <div class="server-status-content">
-    <div class="server-status-info">
-      <div class="server-status-row">
-        <span class="status-indicator" id="status-dot-sub"></span>
-        <span id="status-text-sub">检测中…</span>
-      </div>
-      <div class="server-players" id="server-players-sub">
-        <i class="ri-user-line"></i> <span id="players-online-sub">-</span>/<span id="players-max-sub">-</span>
-      </div>
-      <div class="server-motd" id="server-motd-sub"></div>
-      <div class="server-version" id="server-version-sub"></div>
     </div>
   </div>
 </div>
@@ -1157,8 +1134,11 @@
     tryApi(0);
   }
 
-  queryServer('play.simpfun.cn:32308', 'main');
-  queryServer('second.lsfun.fun', 'sub');
+  function initStatus() {
+    queryServer('play.simpfun.cn:32308', 'main');
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(initStatus, { timeout: 3000 });
+  else window.addEventListener("load", function () { setTimeout(initStatus, 500); });
 })();
 </script>
 
@@ -1192,13 +1172,13 @@
   <div class="reward-box">
     
     <div class="reward-item">
-      <img class="reward-img" src="/images/alipay.jpg">
+      <img class="reward-img" src="/images/alipay.webp" width="700" height="1049" loading="lazy" decoding="async">
       <span class="reward-type">支付宝</span>
     </div>
     
     
     <div class="reward-item">
-      <img class="reward-img" src="/images/wechat.jpg">
+      <img class="reward-img" src="/images/wechat.webp" width="700" height="950" loading="lazy" decoding="async">
       <span class="reward-type">微信</span>
     </div>
     
@@ -1211,121 +1191,74 @@
 
 <!-- Tocbot -->
 
-<script src="https://cdn.staticfile.org/jquery-modal/0.9.2/jquery.modal.min.js"></script>
-<link
-  rel="stylesheet"
-  href="https://cdn.staticfile.org/jquery-modal/0.9.2/jquery.modal.min.css"
-/>
-<script src="https://cdn.staticfile.org/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js"></script>
+<script src="/js/vendor/jquery.justifiedGallery.min.js"></script>
 
 <script src="/dist/main.js"></script>
 
 <!-- ImageViewer -->
- <!-- Root element of PhotoSwipe. Must have class pswp. -->
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
-
-    <!-- Background of PhotoSwipe. 
-         It's a separate element as animating opacity is faster than rgba(). -->
-    <div class="pswp__bg"></div>
-
-    <!-- Slides wrapper with overflow:hidden. -->
-    <div class="pswp__scroll-wrap">
-
-        <!-- Container that holds slides. 
-            PhotoSwipe keeps only 3 of them in the DOM to save memory.
-            Don't modify these 3 pswp__item elements, data is added later on. -->
-        <div class="pswp__container">
-            <div class="pswp__item"></div>
-            <div class="pswp__item"></div>
-            <div class="pswp__item"></div>
-        </div>
-
-        <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
-        <div class="pswp__ui pswp__ui--hidden">
-
-            <div class="pswp__top-bar">
-
-                <!--  Controls are self-explanatory. Order can be changed. -->
-
-                <div class="pswp__counter"></div>
-
-                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
-
-                <button class="pswp__button pswp__button--share" style="display:none" title="Share"></button>
-
-                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
-
-                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
-
-                <!-- Preloader demo http://codepen.io/dimsemenov/pen/yyBWoR -->
-                <!-- element will get class pswp__preloader--active when preloader is running -->
-                <div class="pswp__preloader">
-                    <div class="pswp__preloader__icn">
-                        <div class="pswp__preloader__cut">
-                            <div class="pswp__preloader__donut"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-                <div class="pswp__share-tooltip"></div>
-            </div>
-
-            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
-            </button>
-
-            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
-            </button>
-
-            <div class="pswp__caption">
-                <div class="pswp__caption__center"></div>
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<link rel="stylesheet" href="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe.min.css">
-<link rel="stylesheet" href="https://cdn.staticfile.org/photoswipe/4.1.3/default-skin/default-skin.min.css">
-<script src="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe.min.js"></script>
-<script src="https://cdn.staticfile.org/photoswipe/4.1.3/photoswipe-ui-default.min.js"></script>
-
+ <!-- ImageViewer：PhotoSwipe 点击时才加载，不再阻塞首屏 -->
 <script>
-    function viewer_init() {
-        let pswpElement = document.querySelectorAll('.pswp')[0];
-        let $imgArr = document.querySelectorAll(('.article-entry img:not(.reward-img)'))
-
-        $imgArr.forEach(($em, i) => {
-            $em.onclick = () => {
-                // slider展开状态
-                // todo: 这样不好，后面改成状态
-                if (document.querySelector('.left-col.show')) return
-                let items = []
-                $imgArr.forEach(($em2, i2) => {
-                    let img = $em2.getAttribute('data-idx', i2)
-                    let src = $em2.getAttribute('data-target') || $em2.getAttribute('src')
-                    let title = $em2.getAttribute('alt')
-                    // 获得原图尺寸
-                    const image = new Image()
-                    image.src = src
-                    items.push({
-                        src: src,
-                        w: image.width || $em2.width,
-                        h: image.height || $em2.height,
-                        title: title
-                    })
-                })
-                var gallery = new PhotoSwipe(pswpElement, PhotoSwipeUI_Default, items, {
-                    index: parseInt(i)
-                });
-                gallery.init()
-            }
-        })
+(function () {
+  var assetsLoaded = false;
+  var waiters = [];
+  function loadCss(href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); }
+  function loadJs(src, cb) { var s = document.createElement("script"); s.src = src; s.onload = cb; s.onerror = cb; document.head.appendChild(s); }
+  function loadAssets(cb) {
+    if (assetsLoaded) return cb();
+    waiters.push(cb);
+    if (waiters.length > 1) return;
+    loadCss("/css/vendor/photoswipe.min.css");
+    loadCss("/css/vendor/default-skin.min.css");
+    loadJs("/js/vendor/photoswipe.min.js", function () {
+      loadJs("/js/vendor/photoswipe-ui-default.min.js", function () {
+        assetsLoaded = true;
+        var queue = waiters.slice(); waiters = [];
+        queue.forEach(function (fn) { fn(); });
+      });
+    });
+  }
+  function getPswpElement() {
+    var el = document.querySelector(".pswp");
+    if (el) return el;
+    var wrap = document.createElement("div");
+    wrap.className = "pswp";
+    wrap.setAttribute("tabindex", "-1");
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = '<div class="pswp__bg"></div><div class="pswp__scroll-wrap"><div class="pswp__container"><div class="pswp__item"></div><div class="pswp__item"></div><div class="pswp__item"></div></div><div class="pswp__ui pswp__ui--hidden"><div class="pswp__top-bar"><div class="pswp__counter"></div><button class="pswp__button pswp__button--close" title="Close (Esc)"></button><button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button><button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button><div class="pswp__preloader"><div class="pswp__preloader__icn"><div class="pswp__preloader__cut"><div class="pswp__preloader__donut"></div></div></div></div></div><div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap"><div class="pswp__share-tooltip"></div></div><button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button><button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button><div class="pswp__caption"><div class="pswp__caption__center"></div></div></div></div>';
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+  function openViewer(index) {
+    var imgs = document.querySelectorAll(".article-entry img:not(.reward-img)");
+    var items = [];
+    for (var i = 0; i < imgs.length; i++) {
+      var em = imgs[i];
+      var src = em.getAttribute("data-target") || em.getAttribute("src");
+      items.push({
+        src: src,
+        w: em.naturalWidth || em.width || 1200,
+        h: em.naturalHeight || em.height || 800,
+        title: em.getAttribute("alt") || ""
+      });
     }
-    viewer_init()
+    var gallery = new PhotoSwipe(getPswpElement(), PhotoSwipeUI_Default, items, { index: index });
+    gallery.init();
+  }
+  function bind() {
+    var imgs = document.querySelectorAll(".article-entry img:not(.reward-img)");
+    for (var i = 0; i < imgs.length; i++) {
+      (function (idx, em) {
+        em.style.cursor = "zoom-in";
+        em.addEventListener("click", function () {
+          if (document.querySelector(".left-col.show")) return;
+          loadAssets(function () { openViewer(idx); });
+        });
+      })(i, imgs[i]);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
 </script> 
 <!-- MathJax -->
 
@@ -1337,69 +1270,79 @@
 
 <!-- ClickBoom1 -->
 
-<script src="https://cdn.staticfile.org/animejs/3.2.1/anime.min.js"></script>
 
-<script src="/js/clickBoom1.js"></script>
+<script>
+(function () {
+  function loadClickBoom() {
+    var anime = document.createElement("script");
+    anime.src = "/js/vendor/anime.min.js";
+    anime.onload = function () {
+      var boom = document.createElement("script");
+      boom.src = "/js/clickBoom1.js";
+      document.body.appendChild(boom);
+    };
+    document.body.appendChild(anime);
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(loadClickBoom, { timeout: 4000 });
+  else window.addEventListener("load", function () { setTimeout(loadClickBoom, 800); });
+})();
+</script>
  
 <!-- ClickBoom2 -->
 
 <!-- CodeCopy -->
  
 <link rel="stylesheet" href="/css/clipboard.css">
- <script src="https://cdn.staticfile.org/clipboard.js/2.0.10/clipboard.min.js"></script>
+
 <script>
-  function wait(callback, seconds) {
-    var timelag = null;
-    timelag = window.setTimeout(callback, seconds);
+(function () {
+  function wait(cb, ms) { window.setTimeout(cb, ms); }
+  function setupCopyCode() {
+    var copyHtml = '<button class="btn-copy" data-clipboard-snippet=""><i class="ri-file-copy-2-line"></i><span>COPY</span></button>';
+    $(".highlight .code pre").before(copyHtml);
+    $(".article pre code").before(copyHtml);
+    var clipboard = new ClipboardJS(".btn-copy", {
+      target: function (trigger) { return trigger.nextElementSibling; }
+    });
+    clipboard.on("success", function (e) {
+      var $btn = $(e.trigger);
+      $btn.addClass("copied");
+      var $icon = $($btn.find("i"));
+      $icon.removeClass("ri-file-copy-2-line").addClass("ri-checkbox-circle-line");
+      var $span = $($btn.find("span"));
+      $span[0].innerText = "COPIED";
+      wait(function () {
+        $icon.removeClass("ri-checkbox-circle-line").addClass("ri-file-copy-2-line");
+        $span[0].innerText = "COPY";
+      }, 2000);
+    });
+    clipboard.on("error", function (e) {
+      e.clearSelection();
+      var $btn = $(e.trigger);
+      $btn.addClass("copy-failed");
+      var $icon = $($btn.find("i"));
+      $icon.removeClass("ri-file-copy-2-line").addClass("ri-time-line");
+      var $span = $($btn.find("span"));
+      $span[0].innerText = "COPY FAILED";
+      wait(function () {
+        $icon.removeClass("ri-time-line").addClass("ri-file-copy-2-line");
+        $span[0].innerText = "COPY";
+      }, 2000);
+    });
   }
-  !function (e, t, a) {
-    var initCopyCode = function(){
-      var copyHtml = '';
-      copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
-      copyHtml += '<i class="ri-file-copy-2-line"></i><span>COPY</span>';
-      copyHtml += '</button>';
-      $(".highlight .code pre").before(copyHtml);
-      $(".article pre code").before(copyHtml);
-      var clipboard = new ClipboardJS('.btn-copy', {
-        target: function(trigger) {
-          return trigger.nextElementSibling;
-        }
-      });
-      clipboard.on('success', function(e) {
-        let $btn = $(e.trigger);
-        $btn.addClass('copied');
-        let $icon = $($btn.find('i'));
-        $icon.removeClass('ri-file-copy-2-line');
-        $icon.addClass('ri-checkbox-circle-line');
-        let $span = $($btn.find('span'));
-        $span[0].innerText = 'COPIED';
-        
-        wait(function () { // 等待两秒钟后恢复
-          $icon.removeClass('ri-checkbox-circle-line');
-          $icon.addClass('ri-file-copy-2-line');
-          $span[0].innerText = 'COPY';
-        }, 2000);
-      });
-      clipboard.on('error', function(e) {
-        e.clearSelection();
-        let $btn = $(e.trigger);
-        $btn.addClass('copy-failed');
-        let $icon = $($btn.find('i'));
-        $icon.removeClass('ri-file-copy-2-line');
-        $icon.addClass('ri-time-line');
-        let $span = $($btn.find('span'));
-        $span[0].innerText = 'COPY FAILED';
-        
-        wait(function () { // 等待两秒钟后恢复
-          $icon.removeClass('ri-time-line');
-          $icon.addClass('ri-file-copy-2-line');
-          $span[0].innerText = 'COPY';
-        }, 2000);
-      });
-    }
-    initCopyCode();
-  }(window, document);
+  function initCopyCode() {
+    if (!document.querySelector(".highlight, .article pre code")) return;
+    if (window.ClipboardJS) return setupCopyCode();
+    var s = document.createElement("script");
+    s.src = "/js/vendor/clipboard.min.js";
+    s.onload = setupCopyCode;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initCopyCode);
+  else initCopyCode();
+})();
 </script>
+
  
 <!-- CanvasBackground -->
  
@@ -1415,7 +1358,8 @@
     
     
 
-    <div class="float-chat" id="float-chat">
+    <!-- 群聊消息组件已停用：把下面这段取消注释即可恢复
+<div class="float-chat" id="float-chat">
   <div class="float-chat-header" id="chat-drag-handle">
     <div class="chat-header-left">
       <span class="chat-dot" id="chat-dot"></span>
@@ -1850,10 +1794,21 @@ body.darkmode .chat-text { color: rgba(255,255,255,.82) }
   shownContent = {};
   msgs.innerHTML = '<div class="chat-placeholder"><div class="chat-placeholder-dot"></div>正在连接群聊…</div>';
 
-  setInterval(function() { GROUPS.forEach(pollGroup); }, 4000);
-  GROUPS.forEach(pollGroup);
+  var chatStarted = false;
+  function startChat() {
+    if (chatStarted) return;
+    chatStarted = true;
+    GROUPS.forEach(pollGroup);
+    setInterval(function () { if (!document.hidden) GROUPS.forEach(pollGroup); }, 4000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) GROUPS.forEach(pollGroup);
+    });
+  }
+  if (document.readyState === "complete") startChat();
+  else window.addEventListener("load", startChat);
 })();
 </script>
+-->
 
   </div>
 </body>
